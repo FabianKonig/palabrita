@@ -1961,5 +1961,53 @@
     "note": "Ehefrau: la esposa. Umgangssprachlich auch: el marido.",
     "gender": "m",
     "plural": "los esposos"
+  },
+  {
+    "id": "v1350",
+    "de": ["cool", "toll", "super"],
+    "es": "chido",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-11-29",
+    "example": {
+      "es": "Este lugar está bien chido.",
+      "de": "Dieser Ort ist echt cool."
+    },
+    "note": "Mexiko, umgangssprachlich. ¡Qué chido! = Wie cool! Auch als Adverb: La pasamos chido = Wir hatten eine tolle Zeit. Gleichbedeutend: ¡Qué padre! In Guatemala eher chilero.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1351",
+    "de": ["der Hammer", "super", "geil"],
+    "es": "de poca madre",
+    "pos": "phrase",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-11-29",
+    "example": {
+      "es": "El concierto estuvo de poca madre.",
+      "de": "Das Konzert war der Hammer."
+    },
+    "note": "Mexiko, derb. Auch ohne de: Está poca madre. Ähnlich: a toda madre. Vorsicht: ¡Qué poca madre! bedeutet das Gegenteil.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1352",
+    "de": ["So eine Frechheit!", "Wie unverschämt!"],
+    "es": "¡Qué poca madre!",
+    "pos": "phrase",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-11-29",
+    "example": {
+      "es": "¿Te cobraron el doble? ¡Qué poca madre!",
+      "de": "Sie haben dir das Doppelte berechnet? So eine Frechheit!"
+    },
+    "note": "Mexiko, derb: Empörung über unverschämtes Verhalten. Dazu: tener poca madre = keinen Anstand haben. Nicht verwechseln mit de poca madre = der Hammer.",
+    "gender": null,
+    "plural": null
   }
 ]

@@ -1114,5 +1114,21 @@
     "note": "In Lateinamerika meist adentro, in Spanien eher dentro. Im Inneren von etwas: dentro de (dentro de la pirámide). Gegenstück: afuera.",
     "gender": null,
     "plural": null
+  },
+  {
+    "id": "v1353",
+    "de": ["unten", "nach unten"],
+    "es": "abajo",
+    "pos": "adv",
+    "level": "A2",
+    "topic": "orte",
+    "added": "2026-11-29",
+    "example": {
+      "es": "Te espero abajo, en la recepción.",
+      "de": "Ich warte unten an der Rezeption auf dich."
+    },
+    "note": "Gegenstück: arriba (oben). In Lateinamerika auch abajo de = unter (abajo de la mesa); in Spanien eher debajo de. ¡Abajo …! = Nieder mit …!",
+    "gender": null,
+    "plural": null
   }
 ]
