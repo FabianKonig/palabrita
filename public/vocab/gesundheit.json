@@ -1094,5 +1094,21 @@
     "note": "poner una denuncia = Anzeige erstatten; in Mexiko auch levantar una denuncia.",
     "gender": "f",
     "plural": "las denuncias"
+  },
+  {
+    "id": "v1356",
+    "de": ["Herz"],
+    "es": "el corazón",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "gesundheit",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Me late muy rápido el corazón.",
+      "de": "Mein Herz schlägt sehr schnell."
+    },
+    "note": "Auch als Kosewort: mi corazón = mein Schatz.",
+    "gender": "m",
+    "plural": "los corazones"
   }
 ]

@@ -1046,5 +1046,37 @@
     "note": "Allgemeiner: la conexión (Verbindung, Anschluss). WLAN: el wifi.",
     "gender": "f",
     "plural": "las conexiones a internet"
+  },
+  {
+    "id": "v1354",
+    "de": ["Herd"],
+    "es": "la estufa",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "unterkunft",
+    "added": "2026-12-02",
+    "example": {
+      "es": "¿Puedo usar la estufa para calentar agua?",
+      "de": "Kann ich den Herd benutzen, um Wasser zu erhitzen?"
+    },
+    "note": "In Mexiko und Guatemala der Küchenherd; in Spanien eher ein Heizofen (Herd dort: la cocina).",
+    "gender": "f",
+    "plural": "las estufas"
+  },
+  {
+    "id": "v1355",
+    "de": ["Boiler", "Warmwasserbereiter"],
+    "es": "el bóiler",
+    "pos": "noun",
+    "level": "B1",
+    "topic": "unterkunft",
+    "added": "2026-12-02",
+    "example": {
+      "es": "No hay agua caliente, hay que prender el bóiler.",
+      "de": "Es gibt kein warmes Wasser, man muss den Boiler anmachen."
+    },
+    "note": "Mexiko, oft ohne Akzent geschrieben (boiler). Allgemein: el calentador (de agua).",
+    "gender": "m",
+    "plural": "los bóileres"
   }
 ]

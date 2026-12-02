@@ -938,5 +938,117 @@
     "note": "a la altura de = auf Höhe von (bei Wegbeschreibungen). Höhenkrankheit: el mal de altura.",
     "gender": "f",
     "plural": "las alturas"
+  },
+  {
+    "id": "v1374",
+    "de": ["Sommer"],
+    "es": "el verano",
+    "pos": "noun",
+    "level": "A1",
+    "topic": "natur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "En verano vamos a la playa.",
+      "de": "Im Sommer fahren wir an den Strand."
+    },
+    "note": "In Guatemala heißt umgangssprachlich auch die Trockenzeit (etwa November bis April) verano.",
+    "gender": "m",
+    "plural": "los veranos"
+  },
+  {
+    "id": "v1375",
+    "de": ["Herbst"],
+    "es": "el otoño",
+    "pos": "noun",
+    "level": "A1",
+    "topic": "natur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "En otoño las hojas cambian de color.",
+      "de": "Im Herbst verfärben sich die Blätter."
+    },
+    "note": null,
+    "gender": "m",
+    "plural": "los otoños"
+  },
+  {
+    "id": "v1376",
+    "de": ["Winter"],
+    "es": "el invierno",
+    "pos": "noun",
+    "level": "A1",
+    "topic": "natur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "En invierno hace frío en las montañas.",
+      "de": "Im Winter ist es in den Bergen kalt."
+    },
+    "note": "In Guatemala heißt umgangssprachlich auch die Regenzeit (etwa Mai bis Oktober) invierno.",
+    "gender": "m",
+    "plural": "los inviernos"
+  },
+  {
+    "id": "v1377",
+    "de": ["Frühling"],
+    "es": "la primavera",
+    "pos": "noun",
+    "level": "A1",
+    "topic": "natur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "La primavera empieza en marzo.",
+      "de": "Der Frühling beginnt im März."
+    },
+    "note": "Jahreszeit: la estación (del año).",
+    "gender": "f",
+    "plural": "las primaveras"
+  },
+  {
+    "id": "v1378",
+    "de": ["Schnee"],
+    "es": "la nieve",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "natur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "En la cima del volcán hay nieve.",
+      "de": "Auf dem Gipfel des Vulkans liegt Schnee."
+    },
+    "note": "In Mexiko auch Wassereis, Sorbet: una nieve de limón.",
+    "gender": "f",
+    "plural": "las nieves"
+  },
+  {
+    "id": "v1379",
+    "de": ["schneebedeckt", "verschneit"],
+    "es": "nevado",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "natur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Desde aquí se ven las montañas nevadas.",
+      "de": "Von hier aus sieht man die schneebedeckten Berge."
+    },
+    "note": "Als Nomen: schneebedeckter Berg, z. B. el Nevado de Toluca in Mexiko.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1380",
+    "de": ["regnerisch"],
+    "es": "lluvioso",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "natur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Hoy es un día lluvioso.",
+      "de": "Heute ist ein regnerischer Tag."
+    },
+    "note": "Regenzeit: la época de lluvias.",
+    "gender": null,
+    "plural": null
   }
 ]
