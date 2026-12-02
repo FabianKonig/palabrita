@@ -1000,7 +1000,7 @@
     "plural": null
   },
   {
-    "id": "v1358",
+    "id": "v1397",
     "de": ["schon immer", "seit jeher"],
     "es": "desde siempre",
     "pos": "phrase",
@@ -1016,7 +1016,7 @@
     "plural": null
   },
   {
-    "id": "v1359",
+    "id": "v1398",
     "de": ["seit langer Zeit", "seit langem"],
     "es": "desde hace mucho tiempo",
     "pos": "phrase",
@@ -1032,7 +1032,7 @@
     "plural": null
   },
   {
-    "id": "v1360",
+    "id": "v1399",
     "de": ["seit kurzem"],
     "es": "desde hace poco",
     "pos": "phrase",
@@ -1048,7 +1048,7 @@
     "plural": null
   },
   {
-    "id": "v1361",
+    "id": "v1400",
     "de": ["vor einiger Zeit"],
     "es": "hace algún tiempo",
     "pos": "phrase",
@@ -1064,7 +1064,7 @@
     "plural": null
   },
   {
-    "id": "v1362",
+    "id": "v1401",
     "de": ["vor ein paar Wochen", "vor einigen Wochen"],
     "es": "hace unas semanas",
     "pos": "phrase",
@@ -1080,7 +1080,7 @@
     "plural": null
   },
   {
-    "id": "v1363",
+    "id": "v1402",
     "de": ["vor kurzem", "neulich"],
     "es": "hace poco",
     "pos": "phrase",
@@ -1096,7 +1096,7 @@
     "plural": null
   },
   {
-    "id": "v1364",
+    "id": "v1403",
     "de": ["vor langer Zeit"],
     "es": "hace mucho tiempo",
     "pos": "phrase",

@@ -2009,5 +2009,261 @@
     "note": "Mexiko, derb: Empörung über unverschämtes Verhalten. Dazu: tener poca madre = keinen Anstand haben. Nicht verwechseln mit de poca madre = der Hammer.",
     "gender": null,
     "plural": null
+  },
+  {
+    "id": "v1358",
+    "de": ["griechisch"],
+    "es": "griego",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Me encanta la comida griega.",
+      "de": "Ich liebe griechisches Essen."
+    },
+    "note": "Auch für Personen: un griego = ein Grieche, una griega = eine Griechin. Die Sprache: el griego.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1359",
+    "de": ["Griechenland"],
+    "es": "Grecia",
+    "pos": "other",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mis padres viajan a Grecia en verano.",
+      "de": "Meine Eltern reisen im Sommer nach Griechenland."
+    },
+    "note": "Ohne Artikel. Adjektiv und Einwohner: griego.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1360",
+    "de": ["Enkel"],
+    "es": "el nieto",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mi abuela tiene diez nietos.",
+      "de": "Meine Großmutter hat zehn Enkel."
+    },
+    "note": "Los nietos kann auch Enkelkinder allgemein bedeuten (Enkel und Enkelinnen).",
+    "gender": "m",
+    "plural": "los nietos"
+  },
+  {
+    "id": "v1361",
+    "de": ["Enkelin"],
+    "es": "la nieta",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Su nieta vive en Guatemala.",
+      "de": "Ihre Enkelin lebt in Guatemala."
+    },
+    "note": null,
+    "gender": "f",
+    "plural": "las nietas"
+  },
+  {
+    "id": "v1362",
+    "de": ["Du bist mir sympathisch.", "Ich mag dich."],
+    "es": "Me caes bien.",
+    "pos": "phrase",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Me caes bien, ¿quieres ir por un café?",
+      "de": "Du bist mir sympathisch. Wollen wir einen Kaffee trinken gehen?"
+    },
+    "note": "Gebaut wie gustar: Me cae bien tu hermano. Gegenteil: Me caes mal; in Mexiko umgangssprachlich auch Me caes gordo.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1363",
+    "de": ["freundschaftlich"],
+    "es": "amistoso",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Fue una conversación muy amistosa.",
+      "de": "Es war ein sehr freundschaftliches Gespräch."
+    },
+    "note": "un partido amistoso = ein Freundschaftsspiel. Freundlich (Person): amable.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1364",
+    "de": ["liebevoll", "zärtlich"],
+    "es": "amoroso",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mi abuelo es muy amoroso con sus nietos.",
+      "de": "Mein Großvater ist sehr liebevoll zu seinen Enkeln."
+    },
+    "note": "Auch: Liebes- (una relación amorosa = eine Liebesbeziehung).",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1365",
+    "de": ["eifersüchtig"],
+    "es": "celoso",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mi novio es un poco celoso.",
+      "de": "Mein Freund ist ein bisschen eifersüchtig."
+    },
+    "note": "Eifersucht: los celos; tener celos = eifersüchtig sein.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1366",
+    "de": ["höflich", "wohlerzogen"],
+    "es": "educado",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Tus hijos son muy educados.",
+      "de": "Deine Kinder sind sehr höflich."
+    },
+    "note": "Falscher Freund: nicht gebildet (das ist culto). Gegenteil: maleducado.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1367",
+    "de": ["reizbar", "schnell eingeschnappt"],
+    "es": "enojón",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mi jefe es muy enojón.",
+      "de": "Mein Chef ist sehr reizbar."
+    },
+    "note": "Mexiko, umgangssprachlich; von enojarse.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1368",
+    "de": ["empfindlich", "sensibel"],
+    "es": "sensible",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Tengo la piel muy sensible al sol.",
+      "de": "Meine Haut ist sehr sonnenempfindlich."
+    },
+    "note": "Vernünftig heißt sensato, nicht sensible.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1369",
+    "de": ["erwachsen"],
+    "es": "adulto",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Ya tiene dos hijos adultos.",
+      "de": "Sie hat schon zwei erwachsene Kinder."
+    },
+    "note": "Als Nomen: el adulto, la adulta = Erwachsene(r). Auf Preislisten: adultos und niños.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1370",
+    "de": ["kahl", "glatzköpfig"],
+    "es": "pelón",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mi papá está pelón desde joven.",
+      "de": "Mein Vater hat schon seit seiner Jugend eine Glatze."
+    },
+    "note": "Mexiko, umgangssprachlich; neutral: calvo. Umgangssprachlich auch: Está pelón = Das ist schwierig.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1371",
+    "de": ["lustig", "unterhaltsam"],
+    "es": "divertido",
+    "pos": "adj",
+    "level": "A1",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "La fiesta estuvo muy divertida.",
+      "de": "Die Party war sehr lustig."
+    },
+    "note": "Etwas, das Spaß macht. Witzig, zum Lachen: chistoso oder gracioso.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1372",
+    "de": ["lockig", "gelockt"],
+    "es": "rizado",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mi hermana tiene el pelo rizado.",
+      "de": "Meine Schwester hat lockige Haare."
+    },
+    "note": "In Mexiko sagt man oft chino: pelo chino = lockiges Haar. Gegenteil: liso.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1373",
+    "de": ["glatt"],
+    "es": "liso",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Ella tiene el pelo largo y liso.",
+      "de": "Sie hat lange, glatte Haare."
+    },
+    "note": "Für Haare in Mexiko meist lacio (pelo lacio). Nicht verwechseln mit listo (bereit, schlau).",
+    "gender": null,
+    "plural": null
   }
 ]

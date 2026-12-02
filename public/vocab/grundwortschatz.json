@@ -8241,7 +8241,103 @@
     "plural": null
   },
   {
-    "id": "v1354",
+    "id": "v1387",
+    "de": ["einfach", "schlicht"],
+    "es": "simple",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Prefiero una habitación simple pero limpia.",
+      "de": "Ich nehme lieber ein einfaches, aber sauberes Zimmer."
+    },
+    "note": "Vor dem Nomen: bloß, nur (un simple error = nur ein Fehler). Einfach im Sinn von leicht: fácil.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1388",
+    "de": ["Tod"],
+    "es": "la muerte",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "La muerte es un tema importante en la cultura mexicana.",
+      "de": "Der Tod ist ein wichtiges Thema in der mexikanischen Kultur."
+    },
+    "note": "Verb: morir; tot: muerto. Der Feiertag heißt Día de Muertos, nicht de la Muerte.",
+    "gender": "f",
+    "plural": "las muertes"
+  },
+  {
+    "id": "v1389",
+    "de": ["schwer"],
+    "es": "pesado",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mi mochila es muy pesada.",
+      "de": "Mein Rucksack ist sehr schwer."
+    },
+    "note": "Über Personen: nervig, anstrengend (¡Qué pesado!). Schwer im Sinn von schwierig: difícil.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1390",
+    "de": ["leicht"],
+    "es": "ligero",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Quiero algo ligero para cenar.",
+      "de": "Ich möchte etwas Leichtes zum Abendessen."
+    },
+    "note": "Gegenteil: pesado. Leicht im Sinn von einfach: fácil.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1391",
+    "de": ["lauwarm"],
+    "es": "tibio",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "El agua de la regadera está tibia.",
+      "de": "Das Wasser in der Dusche ist lauwarm."
+    },
+    "note": "la tibia = das Schienbein.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1392",
+    "de": ["Mülleimer", "Abfalleimer"],
+    "es": "el bote de basura",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Tira la botella en el bote de basura.",
+      "de": "Wirf die Flasche in den Mülleimer."
+    },
+    "note": "Mexiko; in Spanien el cubo de basura.",
+    "gender": "m",
+    "plural": "los botes de basura"
+  },
+  {
+    "id": "v1393",
     "de": ["dennoch", "trotzdem"],
     "es": "aun así",
     "pos": "phrase",
@@ -8257,7 +8353,7 @@
     "plural": null
   },
   {
-    "id": "v1355",
+    "id": "v1394",
     "de": ["also", "sodass"],
     "es": "así que",
     "pos": "phrase",
@@ -8273,7 +8369,7 @@
     "plural": null
   },
   {
-    "id": "v1356",
+    "id": "v1395",
     "de": ["dann", "also"],
     "es": "entonces",
     "pos": "adv",
@@ -8289,7 +8385,7 @@
     "plural": null
   },
   {
-    "id": "v1357",
+    "id": "v1396",
     "de": ["na ja", "also"],
     "es": "pues",
     "pos": "other",
