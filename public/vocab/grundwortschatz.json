@@ -5208,7 +5208,7 @@
   },
   {
     "id": "v0897",
-    "de": ["nie", "niemals"],
+    "de": ["nie", "niemals", "noch nie"],
     "es": "nunca",
     "pos": "adv",
     "level": "A2",
@@ -5480,7 +5480,7 @@
   },
   {
     "id": "v0914",
-    "de": ["deshalb", "darum"],
+    "de": ["deshalb", "deswegen", "darum"],
     "es": "por eso",
     "pos": "phrase",
     "level": "A2",
@@ -8238,6 +8238,70 @@
     },
     "note": "tener prisa = es eilig haben. Sich beeilen: in Lateinamerika meist apurarse statt darse prisa.",
     "gender": "f",
+    "plural": null
+  },
+  {
+    "id": "v1354",
+    "de": ["dennoch", "trotzdem"],
+    "es": "aun así",
+    "pos": "phrase",
+    "level": "B1",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Llovía mucho y aun así salimos a caminar.",
+      "de": "Es regnete stark, und dennoch gingen wir spazieren."
+    },
+    "note": "Ohne Akzent geschrieben: aun heißt hier sogar. Im Gespräch häufiger als sin embargo.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1355",
+    "de": ["also", "sodass"],
+    "es": "así que",
+    "pos": "phrase",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Ya es tarde, así que mejor pedimos un taxi.",
+      "de": "Es ist schon spät, also nehmen wir lieber ein Taxi."
+    },
+    "note": "Leitet eine Folge ein. Also am Satzanfang (Also, …): entonces oder pues.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1356",
+    "de": ["dann", "also"],
+    "es": "entonces",
+    "pos": "adv",
+    "level": "A1",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Si no hay camión, entonces tomamos un taxi.",
+      "de": "Wenn kein Bus fährt, dann nehmen wir ein Taxi."
+    },
+    "note": "Oft am Satzanfang: Entonces, ¿qué hacemos? = Also, was machen wir? Auch: damals (en ese entonces = zu jener Zeit).",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1357",
+    "de": ["na ja", "also"],
+    "es": "pues",
+    "pos": "other",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Pues no sé, ¿qué opinas tú?",
+      "de": "Na ja, ich weiß nicht. Was meinst du?"
+    },
+    "note": "Füllwort ohne feste Übersetzung: leitet eine Antwort ein oder gibt Zeit zum Nachdenken. In Mexiko und Guatemala sehr häufig, auch am Satzende (ándale pues = na gut, einverstanden). Verstärkend: ¡Pues claro! = Na klar!",
+    "gender": null,
     "plural": null
   }
 ]

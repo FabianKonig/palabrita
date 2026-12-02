@@ -604,7 +604,7 @@
     "de": ["immer"],
     "es": "siempre",
     "pos": "adv",
-    "level": "B1",
+    "level": "A1",
     "topic": "zahlen-zeit",
     "added": "2026-11-19",
     "example": {
@@ -620,7 +620,7 @@
     "de": ["später", "danach"],
     "es": "luego",
     "pos": "adv",
-    "level": "B1",
+    "level": "A2",
     "topic": "zahlen-zeit",
     "added": "2026-11-19",
     "example": {
@@ -996,6 +996,118 @@
       "de": "Das Kleid kostet neun-hundert Pesos."
     },
     "note": "Mit o: nicht nuevecientos.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1358",
+    "de": ["schon immer", "seit jeher"],
+    "es": "desde siempre",
+    "pos": "phrase",
+    "level": "B1",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Mi abuela vive en Antigua desde siempre.",
+      "de": "Meine Großmutter wohnt schon immer in Antigua."
+    },
+    "note": "Oft reicht siempre mit Perfekt: Siempre he querido ver Tikal. = Ich wollte schon immer Tikal sehen.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1359",
+    "de": ["seit langer Zeit", "seit langem"],
+    "es": "desde hace mucho tiempo",
+    "pos": "phrase",
+    "level": "B1",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Conozco a Ana desde hace mucho tiempo.",
+      "de": "Ich kenne Ana seit langer Zeit."
+    },
+    "note": "Ebenso üblich: Hace mucho tiempo que conozco a Ana. Kurz: desde hace mucho. Nicht verwechseln mit hace mucho tiempo = vor langer Zeit.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1360",
+    "de": ["seit kurzem"],
+    "es": "desde hace poco",
+    "pos": "phrase",
+    "level": "B1",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Vivo en Oaxaca desde hace poco.",
+      "de": "Ich wohne seit kurzem in Oaxaca."
+    },
+    "note": "Nicht verwechseln mit hace poco = vor kurzem.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1361",
+    "de": ["vor einiger Zeit"],
+    "es": "hace algún tiempo",
+    "pos": "phrase",
+    "level": "B1",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Hace algún tiempo trabajé en un hotel en Cancún.",
+      "de": "Vor einiger Zeit habe ich in einem Hotel in Cancún gearbeitet."
+    },
+    "note": "Im Alltag auch: hace un tiempo. Mit Präsens heißt hace tiempo seit langem: Hace tiempo que no te veo. = Ich habe dich lange nicht gesehen.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1362",
+    "de": ["vor ein paar Wochen", "vor einigen Wochen"],
+    "es": "hace unas semanas",
+    "pos": "phrase",
+    "level": "A2",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Llegué a México hace unas semanas.",
+      "de": "Ich bin vor ein paar Wochen in Mexiko angekommen."
+    },
+    "note": "hace + Zeitraum = vor: hace dos días = vor zwei Tagen. Auch: hace un par de semanas.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1363",
+    "de": ["vor kurzem", "neulich"],
+    "es": "hace poco",
+    "pos": "phrase",
+    "level": "A2",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Hace poco abrieron un mercado nuevo en el centro.",
+      "de": "Vor kurzem wurde im Zentrum ein neuer Markt eröffnet."
+    },
+    "note": "Nicht verwechseln mit desde hace poco = seit kurzem.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1364",
+    "de": ["vor langer Zeit"],
+    "es": "hace mucho tiempo",
+    "pos": "phrase",
+    "level": "A2",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Hace mucho tiempo, esta ciudad era muy pequeña.",
+      "de": "Vor langer Zeit war diese Stadt sehr klein."
+    },
+    "note": "Mit que und Präsens heißt es seit langem: Hace mucho tiempo que vivo aquí. = Ich wohne schon lange hier. Kurz: hace mucho.",
     "gender": null,
     "plural": null
   }
