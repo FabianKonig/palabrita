@@ -1002,5 +1002,53 @@
     "note": "Groß gefeiert wird an Heiligabend (la Nochebuena) um Mitternacht, oft mit Tamales. Gruß: ¡Feliz Navidad!",
     "gender": "f",
     "plural": null
+  },
+  {
+    "id": "v1357",
+    "de": ["Band (Musik)", "Musikgruppe"],
+    "es": "la banda",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "kultur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Esta noche toca una banda en la plaza.",
+      "de": "Heute Abend spielt eine Band auf der Plaza."
+    },
+    "note": "In Mexiko auch ein Musikstil mit Blasinstrumenten (la banda sinaloense) und umgangssprachlich: die Leute, die Freunde. Für eine Band auch: el grupo.",
+    "gender": "f",
+    "plural": "las bandas"
+  },
+  {
+    "id": "v1382",
+    "de": ["Spiel"],
+    "es": "el juego",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "kultur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Los niños inventan un juego nuevo.",
+      "de": "Die Kinder denken sich ein neues Spiel aus."
+    },
+    "note": "Ein Sportspiel, ein Match: el partido. Juegos de mesa = Brettspiele.",
+    "gender": "m",
+    "plural": "los juegos"
+  },
+  {
+    "id": "v1383",
+    "de": ["Spieler"],
+    "es": "el jugador",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "kultur",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Es el mejor jugador del equipo.",
+      "de": "Er ist der beste Spieler der Mannschaft."
+    },
+    "note": "Spielerin: la jugadora.",
+    "gender": "m",
+    "plural": "los jugadores"
   }
 ]

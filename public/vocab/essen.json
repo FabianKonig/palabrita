@@ -1618,5 +1618,57 @@
     "note": "In Mexiko auch Portion: una orden de tacos. Sonst auch Befehl (a sus órdenes = zu Ihren Diensten). Nicht verwechseln mit el orden = Ordnung, Reihenfolge.",
     "gender": "f",
     "plural": "las órdenes"
+  },
+  {
+    "id": "v1384",
+    "de": ["Eis", "Speiseeis"],
+    "es": "el helado",
+    "pos": "noun",
+    "level": "A1",
+    "topic": "essen",
+    "added": "2026-12-02",
+    "example": {
+      "es": "¿De qué sabor quieres el helado?",
+      "de": "Welche Sorte Eis möchtest du?"
+    },
+    "note": "Gefrorenes Wasser, Eiswürfel: el hielo. Auch Adjektiv: eiskalt (agua helada).",
+    "gender": "m",
+    "plural": "los helados"
+  },
+  {
+    "id": "v1385",
+    "de": ["scharf"],
+    "es": "picoso",
+    "pos": "adj",
+    "level": "A2",
+    "topic": "essen",
+    "added": "2026-12-02",
+    "example": {
+      "es": "Estos tacos están muy picosos.",
+      "de": "Diese Tacos sind sehr scharf."
+    },
+    "note": "Mexiko, umgangssprachlich; allgemein: picante.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1386",
+    "de": ["scharf sein", "brennen"],
+    "es": "picar",
+    "pos": "verb",
+    "level": "A2",
+    "topic": "essen",
+    "added": "2026-12-02",
+    "example": {
+      "es": "¿Esta salsa pica mucho?",
+      "de": "Ist diese Soße sehr scharf?"
+    },
+    "note": "¿Pica? = Ist es scharf? Auch: stechen (Insekt), jucken, klein schneiden (picar cebolla).",
+    "gender": null,
+    "plural": null,
+    "verb": {
+      "tags": [],
+      "reflexive": false
+    }
   }
 ]

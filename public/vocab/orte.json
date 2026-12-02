@@ -1130,5 +1130,21 @@
     "note": "Gegenstück: arriba (oben). In Lateinamerika auch abajo de = unter (abajo de la mesa); in Spanien eher debajo de. ¡Abajo …! = Nieder mit …!",
     "gender": null,
     "plural": null
+  },
+  {
+    "id": "v1381",
+    "de": ["rechte Seite", "Rechte"],
+    "es": "la derecha",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "orte",
+    "added": "2026-12-02",
+    "example": {
+      "es": "En la foto, mi hermana es la de la derecha.",
+      "de": "Auf dem Foto ist meine Schwester die Rechte."
+    },
+    "note": "Fest in a la derecha (rechts, nach rechts). Nicht verwechseln mit derecho (geradeaus). In der Politik: die Rechte.",
+    "gender": "f",
+    "plural": null
   }
 ]
