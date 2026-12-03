@@ -1146,5 +1146,37 @@
     "note": "Fest in a la derecha (rechts, nach rechts). Nicht verwechseln mit derecho (geradeaus). In der Politik: die Rechte.",
     "gender": "f",
     "plural": null
+  },
+  {
+    "id": "v1404",
+    "de": ["Wäscherei", "Waschsalon"],
+    "es": "la lavandería",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "orte",
+    "added": "2026-12-03",
+    "example": {
+      "es": "¿Hay una lavandería cerca del hotel?",
+      "de": "Gibt es in der Nähe des Hotels eine Wäscherei?"
+    },
+    "note": "Man kann dort selbst waschen (lavandería de autoservicio) oder die Wäsche abgeben und gewaschen wieder abholen. Chemische Reinigung: la tintorería.",
+    "gender": "f",
+    "plural": "las lavanderías"
+  },
+  {
+    "id": "v1405",
+    "de": ["chemische Reinigung", "Reinigung"],
+    "es": "la tintorería",
+    "pos": "noun",
+    "level": "B1",
+    "topic": "orte",
+    "added": "2026-12-03",
+    "example": {
+      "es": "Llevo el traje a la tintorería.",
+      "de": "Ich bringe den Anzug in die Reinigung."
+    },
+    "note": "Für Kleidung, die chemisch gereinigt wird (Anzüge, Mäntel). Normale Wäsche: la lavandería.",
+    "gender": "f",
+    "plural": "las tintorerías"
   }
 ]
