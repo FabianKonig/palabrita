@@ -2,9 +2,13 @@
 
 Diese Datei führt nur, was noch zu tun ist. Erledigtes steht in `docs/SPEC.md`, der Verlauf in der Git-Historie. Wird ein Punkt erledigt, kommt das Ergebnis in die Spezifikation und der Punkt hier raus.
 
+## Umsetzen
+
+- [ ] **Demnächst lernen** (festgelegt 2026-12-03): Button auf der Detailseite im Verzeichnis. Er setzt den Lernstand eines Worts (beide Richtungen) zurück und merkt es vor, damit es bei den nächsten neuen Karten kommt (zusammen mit den Neuzugängen). Anforderung: SPEC §3.3b, Umsetzung: SPEC §14.7. Neues optionales Feld `Settings.learnSoon`, ohne Versionssprung der Datenbank.
+
 ## Prüfungen und Entscheidungen des Nutzers
 
-- [ ] **Migrationsverfahren ausarbeiten.** Die ersten echten Nutzer sind gestartet (2026-11-21); der Hinweis „keine Nutzer“ ist aufgehoben (`AGENTS.md`, SPEC §2, §10.2, §10.4). Der Standardweg steht in SPEC §10.4 (Versionssprung in `data/db.ts` mit Upgrade-Schritt und Test mit altem Format). Noch offen und mit dem Nutzer zu klären, sobald die erste datenberührende Änderung ansteht: genauer Aufbau der Upgrade-Schritte, Umgang mit `blocked`/`blocking` bei mehreren offenen Tabs, Hinweis an Nutzer bei einem Breaking Change. Bis dahin gilt: Änderungen, die Bestandsdaten berühren, nach SPEC §10.4 bauen oder dem Nutzer berichten.
+- [ ] **Migrationsverfahren ausarbeiten.** Die ersten echten Nutzer sind gestartet (2026-11-21); der Hinweis „keine Nutzer“ ist aufgehoben (`AGENTS.md`, SPEC §2, §10.2, §10.4). Der Standardweg steht in SPEC §10.4 (Versionssprung in `data/db.ts` mit Upgrade-Schritt und Test mit altem Format). Noch offen und mit dem Nutzer zu klären, sobald die erste datenberührende Änderung ansteht: genauer Aufbau der Upgrade-Schritte, Umgang mit `blocked`/`blocking` bei mehreren offenen Tabs, Hinweis an Nutzer bei einem Breaking Change. Bis dahin gilt: Änderungen, die Bestandsdaten berühren, nach SPEC §10.4 bauen oder dem Nutzer berichten. „Demnächst lernen“ (SPEC §14.7) kommt mit einem optionalen Feld ohne Versionssprung aus und löst diesen Punkt daher nicht aus.
 
 ## Hinweise
 
