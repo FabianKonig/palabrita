@@ -148,6 +148,39 @@ Innerhalb der Gruppen 1 und 3 gilt die Reihenfolge aus §3.3, innerhalb der Grup
 
 Beispiele mit Wörtern, die es (noch) nicht in den Daten gibt, prüfen die Tests mit eigenen Testvokabeln.
 
+### 3.3b Demnächst lernen (festgelegt 2026-12-03, noch nicht umgesetzt)
+
+**Anlass:** Der Nutzer merkt, dass er ein Wort vergessen hat, obwohl die App es erst in 40 Tagen wieder abfragen würde. Oder er stößt im Verzeichnis auf ein Wort, das er bald lernen will. Er sucht es im Verzeichnis, öffnet die Detailseite und tippt auf „Demnächst lernen“. Das Wort kommt dann bei den nächsten neuen Karten. Technische Umsetzung: §14.7.
+
+**Was der Button bewirkt** (bei jedem Wort, ein Button für beide Fälle):
+- **Wort mit Lernstand** (mindestens eine Richtung schon bewertet): Der Lernstand des Worts wird gelöscht, und zwar **beide Richtungen** (DE→ES und ES→DE) samt Intervall, Ease, Fälligkeit, Lernschritt, Zählern und Einführungszeitpunkt. Das Wort ist danach wieder **neu**, wie vor dem ersten Lernen, und wird vorgemerkt. Andere Wörter bleiben unberührt.
+- **Wort ohne Lernstand** (nie gelernt): Es wird nur vorgemerkt.
+- Es gibt **keine Rückfrage** und kein Rückgängig (Entscheidung des Nutzers). Ein gelöschter Lernstand lässt sich nicht wiederherstellen. Eine Vormerkung lässt sich nicht aufheben; sie endet von selbst, wenn das Wort gelernt ist (unten).
+- Der Button ist immer bedienbar, auch bei einem schon vorgemerkten Wort. Ein erneuter Tipp löscht einen inzwischen entstandenen Lernstand wieder (z. B. wenn DE→ES schon gelernt wurde) und lässt die Vormerkung bestehen.
+
+**Wann vorgemerkte Wörter kommen:** Vorgemerkte Wörter sind **neue Karten** und kommen in der Lernsitzung nach denselben Regeln wie alle neuen Karten (§12). Es gibt nur eine Änderung: Sie gehören zur selben **vorrangigen Gruppe** wie die Neuzugänge (§12.1). Die Reihenfolge neuer Karten ist damit: zuerst alle vorrangigen Wörter (Neuzugänge und vorgemerkte Wörter gemischt), danach alle übrigen; innerhalb jeder Gruppe wie bisher nach der festen Zufallsreihenfolge (Position). Daraus folgt ohne weitere Sonderregel (entschieden 2026-12-03):
+- **Mehrere vorgemerkte Wörter** (z. B. A, B und C nacheinander): Sie kommen alle vor den übrigen neuen Wörtern, untereinander aber in der festen Zufallsreihenfolge, nicht in der Reihenfolge des Vormerkens. Neuzugänge sind mit ihnen gemischt, keine der beiden Arten hat Vorrang.
+- **Tageslimit:** Vorgemerkte Wörter zählen wie alle neuen Karten in das Limit von 20 neuen Karten pro Tag (§3.1); sie belegen nur die ersten Plätze. Wer mehr vormerkt, als an einem Tag Platz hat, bekommt den Rest an den folgenden Tagen oder über „10 weitere neue Karten“.
+- **Mischung mit Wiederholungen:** wie alle neuen Karten im Verhältnis 4 Wiederholungen zu 1 neuen Karte (§12.2). Gibt es viele fällige Wiederholungen, kommt das erste vorgemerkte Wort also etwa als 5. Karte der Sitzung, nicht als erste.
+- **Richtungen:** Zuerst kommt DE→ES, die Gegenrichtung ES→DE wegen der Tagessperre in der Regel am übernächsten Tag (§12.1), wie bei jedem neuen Wort. Solange eine Richtung noch keinen Lernstand hat, bleibt sie vorrangig. In einer Sitzung nur in einer Richtung kommt nur diese Richtung; die andere bleibt vorgemerkt.
+- **Filter und Niveau:** Ein vorgemerktes Wort kommt nur in einer Sitzung, deren Auswahl (Thema, Niveau, Wortart, Richtung) es einschließt. Ein Wort über dem Höchstniveau (§3.2) lässt sich ebenfalls vormerken (keine Sonderregel); es kommt erst, wenn das Höchstniveau erhöht wird. Der vorhandene Hinweis „Liegt über deinem Niveau …, wird derzeit nicht gelernt.“ bleibt die einzige Erklärung.
+- **Statistik:** Ein zurückgesetztes Wort zählt wieder als „neu“ (beide Richtungen).
+- **Heute schon gelernt:** Wurde eine Karte des Worts heute eingeführt (erstes Bewerten heute), zählt sie nach dem Löschen nicht mehr für das Tageslimit; an diesem Tag ist dann entsprechend eine neue Karte mehr möglich. Das wird bewusst hingenommen. Die Tagessperre (§12.1) gilt für das zurückgesetzte Wort nicht mehr, weil es keine Karten mehr hat.
+
+**Ende der Vormerkung:** Es gibt keine eigene Aufräumregel. Die Vormerkung wirkt nur auf Richtungen ohne Lernstand. Hat das Wort in beiden Richtungen wieder einen Lernstand, ist sie wirkungslos und kann gespeichert bleiben (§14.7). „Lernfortschritt zurücksetzen“ unter „Mehr“ (§3.2) löscht alle Vormerkungen mit.
+
+**Bedienung auf der Detailseite** (`/dictionary/:id`):
+- Button „Demnächst lernen“ (Zweitbutton-Stil, Touch-Ziel ≥ 48 px) direkt unter dem Beispielsatz. Bei Verben steht er damit über der Konjugationstabelle, wie Beispielsatz und Hinweis.
+- Die Detailseite zeigt sonst nichts Neues: keinen Lernstand und keine dauerhafte Kennzeichnung „Vorgemerkt“, auch nicht in der Verzeichnisliste (Entscheidung des Nutzers).
+- Nach dem Tipp (Button währenddessen gesperrt) erscheint unter dem Button eine Meldung (`role="status"`, gelber Kasten wie die Meldung beim Zurücksetzen unter „Mehr“):
+  - Wort mit Lernstand: „Lernstand zurückgesetzt. Das Wort kommt bei den nächsten neuen Karten.“
+  - Wort ohne Lernstand: „Vorgemerkt. Das Wort kommt bei den nächsten neuen Karten.“
+- Schlägt das Speichern fehl, erscheint stattdessen „Vormerken fehlgeschlagen: <Fehlertext>“ (`role="alert"`), der Button ist wieder bedienbar.
+- Die Meldung gilt nur für diesen Besuch der Seite. Beim Wechsel zu einem anderen Wort und beim erneuten Öffnen der Seite ist sie weg.
+- Die Seite „Nicht gefunden“ (unbekannte ID) hat keinen Button.
+
+**Nicht Teil dieser Anforderung:** Lernstand anzeigen, Vormerkung aufheben, Kennzeichnung in der Liste, Vormerken aus der Lernsitzung oder aus der Liste heraus, Vormerken mehrerer Wörter auf einmal, eine Lernsitzung „nur vorgemerkte Wörter“, Zurücksetzen nur einer Richtung, Vorrang vor fälligen Wiederholungen.
+
 ### 3.4 PWA
 - Web-Manifest, Icons, Service Worker (App-Shell und Vokabeldaten gecacht), komplett offline nutzbar.
 
@@ -864,6 +897,60 @@ Das KI-erzeugte Erklärvideo (Inhalt, Entscheidungen und Erzeugung: `docs/ERKLAE
 - **Datenschutz:** Der Abruf von Video und Vorschaubild geht an dasselbe Hosting wie die App (GitHub Pages). Die Texte in §14.2 bleiben richtig („keine externen Anfragen außer dem Abruf der App“).
 - **Bestandsnutzer (§10.4):** Neue Route und neue Dateien, kein Eingriff in IndexedDB, `localStorage`, Vokabeln oder bestehende Routen. Keine Migration nötig.
 - **Tests:** `scripts/browser-smoke.ts` 8e6 (Logo auf `#/video`) und 8e7/8e7a: Reihenfolge, Höhe und Beschriftung der Einträge in „Mehr“, Überschrift, Zurück-Link, Player (`controls`, `preload="none"`, Quelle, Vorschaubild), Namensnennung samt Links, keine Anfrage nach der Videodatei vor dem Abspielen, kein `mp4`/`jpg` im Precache des Service Workers.
+
+### 14.7 Demnächst lernen: Umsetzung (festgelegt 2026-12-03, noch nicht umgesetzt)
+
+Anforderung und Verhalten: §3.3b. Hier steht, wie es gebaut wird.
+
+**Datenmodell (Bestandsnutzer, §10.4):**
+- Neues **optionales** Feld im Einstellungs-Datensatz: `Settings.learnSoon?: string[]` (`domain/types.ts`), die IDs der vorgemerkten Vokabeln, ohne Doppelte, Reihenfolge ohne Bedeutung. Fehlt das Feld, ist nichts vorgemerkt. Jede Stelle, die es liest, behandelt es tolerant (`settings.learnSoon ?? []`).
+- **Kein Versionssprung der Datenbank** (`DB_VERSION` bleibt 1, Entscheidung des Nutzers 2026-12-03). Begründung: Stores und Schlüssel bleiben gleich, das Feld ist optional, und Bestandsdatensätze ohne das Feld sind gültig. So entsteht kein blockiertes Upgrade bei mehreren offenen Tabs, und ein zurückgenommener Deploy bleibt folgenlos: Die heutige Version gibt den Datensatz in `getSettings` unverändert zurück, `saveSettings` übernimmt ihn per Spread samt `learnSoon`, `resetProgress` lässt es weg. Diese Regel wird in §10.4 allgemein festgehalten: Ein **neues optionales Feld**, das beim Lesen tolerant mit einem Standardwert behandelt wird, braucht keinen Versionssprung. Neue Pflichtfelder, umbenannte oder entfernte Felder, geänderte Bedeutungen sowie Änderungen an Stores und Schlüsseln brauchen ihn weiterhin. Die Kommentare in `data/db.ts` und `domain/types.ts` (über `Settings`/`Card`) werden entsprechend angepasst.
+- `DEFAULT_SETTINGS`, `createSettings` und `SettingsPatch` bleiben unverändert: Ein neuer Datensatz hat kein `learnSoon`, und `saveSettings`/`updateSettings` können es nicht setzen.
+- `resetProgress` (§10.3) bleibt unverändert und löscht damit auch alle Vormerkungen (der Datensatz wird durch `{ ...createSettings(), maxLevel, theme }` ersetzt). Das ist gewollt und kommt in §10.3 als Satz dazu.
+- **Keine Aufräumregel:** Einträge in `learnSoon` werden nie einzeln entfernt. Das ist folgenlos, weil die Vormerkung nur auf Richtungen ohne Card wirkt und Cards eines Worts nur von `markLearnSoon` (das die Vormerkung ohnehin setzt) oder `resetProgress` (das die Liste löscht) entfernt werden. IDs von Vokabeln, die es nicht mehr gibt, werden ignoriert, wie verwaiste Cards (§10.2). Die Liste ist höchstens so lang wie der Vokabelbestand.
+
+**Speichern (`data/progressRepo.ts`):**
+
+```ts
+/** Löscht beide Karten der Vokabel und merkt sie vor (SPEC §3.3b, §14.7). */
+function markLearnSoon(vocabId: string): Promise<{ settings: Settings; hadProgress: boolean }>;
+```
+
+Alles in **einer** `readwrite`-Transaktion über `cards` und `settings` (wie `resetProgress`), damit nie ein halber Zustand bleibt (Karten gelöscht, aber nicht vorgemerkt, oder umgekehrt):
+- `cards`: die Datensätze `[vocabId, "de-es"]` und `[vocabId, "es-de"]` lesen; `hadProgress` ist wahr, wenn mindestens einer existiert. Dann beide löschen (das Löschen eines fehlenden Schlüssels ist kein Fehler). Andere Cards bleiben unberührt.
+- `settings`: den Datensatz `main` lesen; fehlt er, wird er wie in `getSettings` mit `createSettings()` angelegt. `vocabId` wird an `learnSoon` angehängt, wenn es dort noch nicht steht (sonst bleibt die Liste gleich). Alle übrigen Felder (`maxLevel`, `theme`, `orderSeed`, `startedAt`) bleiben unverändert. Speichern, Rückgabe des gespeicherten Datensatzes.
+- Ob die ID im Vokabelbestand existiert, prüft die Funktion nicht; die Oberfläche bietet den Button nur auf der Detailseite einer vorhandenen Vokabel an.
+
+**React-Zustand (`hooks/useAppData.tsx`):** neue Funktion `markLearnSoon: (vocabId: string) => Promise<boolean>` im Kontext. Sie ruft die gleichnamige Repo-Funktion, setzt den Einstellungs-Zustand aus dem zurückgegebenen Datensatz (nicht aus dem alten Zustand, wie `updateSettings` und `resetProgress`) und gibt `hadProgress` zurück. Fehler werden an den Aufrufer weitergereicht.
+
+**Kartenauswahl (`domain/queue.ts`, §12):**
+- `PickInput.settings` wird `Pick<Settings, "maxLevel" | "orderSeed" | "startedAt" | "learnSoon">`. Die Lernsitzung (`Study.tsx`) zerlegt die Einstellungen heute in `{ maxLevel, orderSeed, startedAt }` und übergibt sie an zwei Stellen an `pickNext` (Sitzungsstart und nächste Karte); dort kommt `learnSoon` dazu (auch in Abhängigkeitslisten von Hooks, falls betroffen). Da der Zustand nach dem Vormerken aktualisiert ist, sieht die nächste Sitzung die Vormerkung. Eine laufende Sitzung gibt es in diesem Moment nicht (in der Sitzung ist die Tab-Leiste ausgeblendet, beim Wechsel des Tabs endet sie, §14.1).
+- Die einzige Änderung an der Logik: Ein neuer Kandidat ist **vorrangig**, wenn seine Vokabel ein Neuzugang ist **oder** in `learnSoon` steht. Im Code wird aus `fresh: isNewcomer(v)` sinngemäß `priority: isNewcomer(v) || soon.has(v.id)` mit `const soon = new Set(settings.learnSoon ?? [])`; die Sortierung bleibt (vorrangige zuerst, dann `compareOrder`). Alles Übrige bleibt unverändert: beide Sperrregeln, Tageslimit, Mischung 4 zu 1, `moreNew`, Sichtbarkeit und Filter.
+- Die gelöschten Cards fehlen nach dem Vormerken in der Datenbank. Damit ist das Wort für `pickNext` und die Statistik automatisch wieder „neu“, und `countIntroducedToday` zählt seine heute eingeführten Karten nicht mehr (§3.3b, bewusst hingenommen).
+
+**Oberfläche (`features/dictionary/VocabDetail.tsx`):**
+- Neue kleine Komponente `LearnSoonButton` (in `features/dictionary/`, eigene Datei) mit dem Zustand `idle | working | reset | marked | error`. Sie steht im gemeinsamen Teil `body` der Detailseite direkt nach dem Beispielsatz (`.example-box`), also bei Verben über der Konjugationstabelle. Sie wird mit `key={entry.id}` eingehängt, damit Meldung und Zustand beim Wechsel zu einem anderen Wort zurückgesetzt werden.
+- Button: `<button type="button" className="btn secondary">Demnächst lernen</button>`, keine volle Breite, Höhe ≥ 48 px, während `working` gesperrt. Nach Erfolg bleibt er bedienbar (§3.3b).
+- Meldung darunter: `<p className="notice" role="status">` mit dem Text aus §3.3b, je nach `hadProgress` (`reset` bzw. `marked`), 12 px Abstand zum Button wie unter „Mehr“. Fehler: `<p className="notice" role="alert">Vormerken fehlgeschlagen: …</p>` (Fehlertext wie in `More.tsx`), danach Zustand `error`, Button bedienbar.
+- Keine weiteren Änderungen an der Detailseite und an der Verzeichnisliste. Keine neue Route, keine neue Seite (die Logo-Prüfung 8e6 bleibt, wie sie ist).
+
+**Bekannte Grenze (hingenommen):** Läuft in einem **anderen** Browser-Tab gleichzeitig eine Lernsitzung, hält sie ihre Cards im Speicher. Bewertet sie danach eine Karte des vorgemerkten Worts, legt sie diese Card neu an, und die Richtung ist nicht mehr neu. Das wird nicht abgefangen.
+
+**Tests:**
+- `domain/queue.test.ts`, mit eigenen Testvokabeln und frei gewählten Seeds:
+  - Ein vorgemerktes Wort (kein Neuzugang) kommt als erste neue Karte, auch wenn seine Position hinter den übrigen neuen Wörtern liegt.
+  - Vorgemerkte Wörter und Neuzugänge bilden eine Gruppe: Innerhalb der Gruppe entscheidet die Position, in beiden Richtungen geprüft (vorgemerkt vor Neuzugang und umgekehrt).
+  - `learnSoon` fehlt bzw. ist `[]`: Das Ergebnis gleicht dem bisherigen, die bestehenden Tests bleiben unverändert grün.
+  - Vorgemerktes Wort mit Card nur für DE→ES (Wiederholungskarte, nicht fällig, vor heute bewertet): Die neue ES→DE-Karte kommt vor den übrigen neuen Wörtern.
+  - Vorgemerktes Wort über dem Maximalniveau oder außerhalb des Sitzungsfilters wird nicht gewählt; vorgemerkte unbekannte ID wird ignoriert.
+  - Tageslimit erreicht: Das vorgemerkte Wort kommt nicht (`done` mit `moreNew: true`). Mischung: Bei fälligen Wiederholungen und `reviewsSinceNew < 4` kommt zuerst eine Wiederholung.
+- `data/progressRepo.test.ts` (`fake-indexeddb`):
+  - Wort mit beiden Cards: beide gelöscht, Cards anderer Wörter unverändert, `hadProgress` wahr, `learnSoon` enthält die ID, `maxLevel`, `theme`, `orderSeed`, `startedAt` unverändert. Wort mit nur einer Card: `hadProgress` wahr. Wort ohne Card: `hadProgress` falsch, Cards unverändert.
+  - Zweimal dieselbe ID: steht nur einmal in `learnSoon`. Ohne Einstellungs-Datensatz: wird angelegt (mit `orderSeed` und `startedAt`) und enthält die ID.
+  - **Bestandsdaten:** Ein Datensatz im heutigen Format (ohne `learnSoon`) wird von `getSettings` unverändert geliefert; `markLearnSoon` ergänzt nur `learnSoon`. `saveSettings` behält `learnSoon`. `resetProgress` entfernt es.
+- `scripts/browser-smoke.ts`, neuer Abschnitt (etwa 8e10): Detailseite eines nie gelernten Worts öffnen, „Demnächst lernen“ tippen, Meldung „Vorgemerkt. …“ erscheint, in IndexedDB steht die ID in `learnSoon`. Für ein Wort, dem der Test vorher Cards in IndexedDB schreibt (wie in 8i): Meldung „Lernstand zurückgesetzt. …“, beide Cards sind gelöscht. Nach dem Wechsel zu einem anderen Wort ist die Meldung weg. Button-Höhe ≥ 48 px.
+
+**Doku nach der Umsetzung:** In §3.3b und §14.7 „noch nicht umgesetzt“ durch „umgesetzt <Datum>“ ersetzen; §3.1 (Satz zu den Neuzugängen um vorgemerkte Wörter ergänzen), §10.2 (Feld `learnSoon` in der Tabelle `settings`), §10.3 (löscht auch Vormerkungen), §10.4 (Regel zu optionalen Feldern, oben), §12.1 (Begriff „vorrangig“ = Neuzugang oder vorgemerkt, Reihenfolge neuer Karten) und §12.2 (Stufe 2 und bewusste Abweichungen) nachziehen; §9, falls neue Dateien; die Kommentare in `data/db.ts` und `domain/types.ts`; den Punkt in `docs/TASKS.md` entfernen. In `AGENTS.md` (Abschnitt „Aktive Nutzer“) die Regel zu optionalen Feldern kurz ergänzen.
 
 ## 15. PWA
 
