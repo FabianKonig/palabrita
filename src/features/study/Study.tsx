@@ -116,7 +116,7 @@ function StudySession({
   onBack: () => void;
 }) {
   const { vocab, settings } = useAppData();
-  const { maxLevel, orderSeed, startedAt } = settings;
+  const { maxLevel, orderSeed, startedAt, learnSoon } = settings;
   const [session, setSession] = useState<Session | null>(null);
   // Automatisches Vorlesen ist nur für diese Sitzung manuell einschaltbar und startet immer aus.
   const [autoSpeak, setAutoSpeak] = useState(false);
@@ -168,7 +168,7 @@ function StudySession({
       .then((cards) => {
         if (cancelled) return;
         const pick = pickNext({
-          settings: { maxLevel, orderSeed, startedAt },
+          settings: { maxLevel, orderSeed, startedAt, learnSoon },
           vocab: vocab.values(),
           cards,
           now: Date.now(),
@@ -193,12 +193,12 @@ function StudySession({
     return () => {
       cancelled = true;
     };
-  }, [maxLevel, orderSeed, startedAt, vocab, filters]);
+  }, [maxLevel, orderSeed, startedAt, learnSoon, vocab, filters]);
 
   /** pickNext with the state of this session. */
   function next(s: Omit<Session, "pick">, now: number): NextPick | null {
     return pickNext({
-      settings: { maxLevel, orderSeed, startedAt },
+      settings: { maxLevel, orderSeed, startedAt, learnSoon },
       vocab: vocab.values(),
       cards: s.cards,
       now,

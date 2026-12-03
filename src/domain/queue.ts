@@ -43,7 +43,10 @@ export type NextPick =
   { kind: PickKind; item: QueueItem } | { kind: "done"; moreNew: boolean };
 
 export interface PickInput {
-  settings: Pick<Settings, "maxLevel" | "orderSeed" | "startedAt">;
+  settings: Pick<
+    Settings,
+    "maxLevel" | "orderSeed" | "startedAt" | "learnSoon"
+  >;
   vocab: Iterable<Vocab>;
   cards: Card[];
   now: number;
@@ -187,19 +190,28 @@ export function pickNext(input: PickInput): NextPick | null {
     (c) => visible.has(c.vocabId) && dirs.includes(c.dir),
   );
 
-  // New candidates (both locks applied), newcomers first, then by position.
+  // New candidates (both locks applied), priority entries first, then by position. Priority:
+  // newcomers and entries marked "Demnächst lernen" (SPEC §3.3b, §12.1), one group.
   const isNewcomer = (v: Vocab) => v.added > startedKey;
-  const newCandidates: { vocabId: string; dir: Direction; fresh: boolean }[] =
-    [];
+  const soon = new Set(settings.learnSoon ?? []);
+  const newCandidates: {
+    vocabId: string;
+    dir: Direction;
+    priority: boolean;
+  }[] = [];
   for (const v of visible.values()) {
     for (const dir of dirs) {
       if (byKey.has(cardKey(v.id, dir)) || newLocked(v.id, dir)) continue;
-      newCandidates.push({ vocabId: v.id, dir, fresh: isNewcomer(v) });
+      newCandidates.push({
+        vocabId: v.id,
+        dir,
+        priority: isNewcomer(v) || soon.has(v.id),
+      });
     }
   }
   newCandidates.sort(
     (a, b) =>
-      Number(b.fresh) - Number(a.fresh) ||
+      Number(b.priority) - Number(a.priority) ||
       compareOrder(order(a.vocabId, a.dir), order(b.vocabId, b.dir)),
   );
   const newAllowed = countIntroducedToday(input.cards, now) < newLimit;

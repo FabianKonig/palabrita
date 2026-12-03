@@ -592,6 +592,19 @@ body:has(.session-bar) .screen {
   margin: 12px 0 0;
 }
 
+/* „Demnächst lernen“ auf der Detailseite: Meldung mit Abstand zum Button */
+.learn-soon {
+  margin: 16px 0;
+}
+
+.learn-soon > .btn {
+  min-height: 48px;
+}
+
+.learn-soon > .notice {
+  margin: 12px 0 0;
+}
+
 .link-button {
   display: flex;
   align-items: center;

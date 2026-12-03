@@ -4,7 +4,7 @@ Diese Datei führt nur, was noch zu tun ist. Erledigtes steht in `docs/SPEC.md`,
 
 ## Umsetzen
 
-- [ ] **Demnächst lernen** (festgelegt 2026-12-03): Button auf der Detailseite im Verzeichnis. Er setzt den Lernstand eines Worts (beide Richtungen) zurück und merkt es vor, damit es bei den nächsten neuen Karten kommt (zusammen mit den Neuzugängen). Anforderung: SPEC §3.3b, Umsetzung: SPEC §14.7. Neues optionales Feld `Settings.learnSoon`, ohne Versionssprung der Datenbank.
+Derzeit nichts.
 
 ## Prüfungen und Entscheidungen des Nutzers
 
