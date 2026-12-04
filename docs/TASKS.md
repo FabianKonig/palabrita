@@ -4,7 +4,7 @@ Diese Datei führt nur, was noch zu tun ist. Erledigtes steht in `docs/SPEC.md`,
 
 ## Umsetzen
 
-Derzeit nichts.
+- [ ] **Demnächst lernen: Vorrang und Reihenfolge** (festgelegt 2026-12-04): Vorgemerkte Wörter bilden eine eigene Gruppe vor den Neuzugängen, das zuletzt vorgemerkte kommt zuerst; erneutes Vormerken rückt ein Wort nach vorn. Anforderung: SPEC §3.3c, Umsetzung: SPEC §14.8. Kein Versionssprung der Datenbank, keine Migration (Entscheidung des Nutzers).
 
 ## Prüfungen und Entscheidungen des Nutzers
 
