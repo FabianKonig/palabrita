@@ -658,12 +658,20 @@ describe('marked as "Demnächst lernen" (learnSoon)', () => {
       const n2 = vocab("n2", { added: "2026-12-05" });
       const other = vocab("n3", { added: "2026-12-05" });
       const v = [...old, n1, n2, other];
-      const settings = { ...base, learnSoon: ["n1", "n2"] };
-      expect(pickSequence(2, { vocab: v, settings }, now)).toEqual([
-        "n2:de-es",
+      // Preconditions: the unmarked newcomer n3 lies before n1 by position, and the marking
+      // order (n1 last) is the reverse of the position order of n1 and n2.
+      expect(position("n3", base.orderSeed)).toBeLessThan(
+        position("n1", base.orderSeed),
+      );
+      expect(position("n2", base.orderSeed)).toBeLessThan(
+        position("n1", base.orderSeed),
+      );
+      const settings = { ...base, learnSoon: ["n2", "n1"] };
+      expect(pickSequence(3, { vocab: v, settings }, now)).toEqual([
         "n1:de-es",
+        "n2:de-es",
+        "n3:de-es",
       ]);
-      expect(id(pick({ vocab: v, settings, now }))).toBe("n2:de-es");
     });
   });
 

@@ -1734,7 +1734,15 @@ async function main() {
 
   // Erneutes Vormerken des zuerst vorgemerkten Worts rückt es ans Ende (§3.3c)
   await send("Page.navigate", { url: `${BASE}#/dictionary/v0002` });
-  await waitFor(`${learnSoonButton}`, "Button v0002 erneut");
+  await waitFor(
+    `location.hash === "#/dictionary/v0002" && document.querySelector(".word-head, h1")?.textContent`,
+    "Detailseite v0002 erneut",
+  );
+  await sleep(200);
+  await waitFor(
+    `${learnSoonButton} && document.querySelector(".learn-soon [role=status]") === null`,
+    "Button v0002 erneut, ohne Meldung",
+  );
   await evaluate(`${learnSoonButton}.click()`);
   await waitFor(
     `document.querySelector(".learn-soon [role=status]")`,
