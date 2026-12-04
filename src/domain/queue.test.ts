@@ -544,30 +544,63 @@ describe('marked as "Demnächst lernen" (learnSoon)', () => {
     );
   });
 
-  it("several marked entries: before all others, in position order, not marking order", () => {
-    const [a, b, c] = sorted.slice(-3);
-    for (const marks of [
-      [a, b, c],
-      [c, b, a],
-    ]) {
-      const settings = withSoon(marks);
-      const cards: Card[] = [];
-      const seen: string[] = [];
-      // Each picked word gets a locked card pair so the next candidate shows up.
-      for (let i = 0; i < 3; i++) {
-        const p = pick({ vocab: old, settings, cards });
-        if (!p || p.kind === "done") throw new Error("expected a card");
-        seen.push(p.item.vocabId);
-        cards.push(
-          rev(p.item.vocabId, "de-es", TOMORROW_4 + 2 * DAY),
-          rev(p.item.vocabId, "es-de", TOMORROW_4 + 2 * DAY),
-        );
-      }
-      expect(seen).toEqual([a, b, c]);
+  /**
+   * Picks `n` new cards one after the other. Each picked card is stored as introduced and rated
+   * now (as after a rating), so its other direction is locked for the rest of the day.
+   */
+  function pickSequence(
+    n: number,
+    over: Partial<PickInput>,
+    now = NOW,
+  ): string[] {
+    const cards: Card[] = [...(over.cards ?? [])];
+    const seen: string[] = [];
+    for (let i = 0; i < n; i++) {
+      const p = pick({ ...over, cards, now, newLimit: 1000 });
+      if (!p || p.kind !== "new")
+        throw new Error(`expected a new card: ${id(p)}`);
+      const { vocabId, dir } = p.item;
+      seen.push(`${vocabId}:${dir}`);
+      cards.push(
+        rev(vocabId, dir, now + 30 * DAY, {
+          introduced: now - MIN,
+          lastReviewed: now - MIN,
+        }),
+      );
     }
+    return seen;
+  }
+
+  it("several marked entries: last marked first, independent of the position", () => {
+    // Positions chosen so that the position order would be a, b, c.
+    const [a, b, c] = sorted.slice(-3);
+    const settings = withSoon([a, b, c]);
+    const cards: Card[] = [];
+    const seen: string[] = [];
+    // Each picked word gets a locked card pair so the next candidate shows up.
+    for (let i = 0; i < 3; i++) {
+      const p = pick({ vocab: old, settings, cards });
+      if (!p || p.kind === "done") throw new Error("expected a card");
+      seen.push(p.item.vocabId);
+      cards.push(
+        rev(p.item.vocabId, "de-es", TOMORROW_4 + 2 * DAY),
+        rev(p.item.vocabId, "es-de", TOMORROW_4 + 2 * DAY),
+      );
+    }
+    expect(seen).toEqual([c, b, a]);
   });
 
-  describe("one group with newcomers", () => {
+  it("a duplicate id counts with its last index", () => {
+    const [a, b] = sorted.slice(-2);
+    expect(id(pick({ vocab: old, settings: withSoon([a, b, a]) }))).toBe(
+      `${a}:de-es`,
+    );
+    expect(id(pick({ vocab: old, settings: withSoon([b, a, b]) }))).toBe(
+      `${b}:de-es`,
+    );
+  });
+
+  describe("three groups: marked, newcomers, others (SPEC §3.3c)", () => {
     const started = new Date(2026, 11, 1, 10, 0).getTime();
     const now = new Date(2026, 11, 10, 10, 0).getTime();
     const base = { ...SETTINGS, startedAt: started };
@@ -577,7 +610,7 @@ describe('marked as "Demnächst lernen" (learnSoon)', () => {
     it.each([
       ["marked entry earlier than the newcomer", true],
       ["newcomer earlier than the marked entry", false],
-    ])("%s: the position decides", (_name, markedIsEarly) => {
+    ])("%s: the marked entry comes first", (_name, markedIsEarly) => {
       const marked = markedIsEarly ? early : late;
       const newcomer = markedIsEarly ? late : early;
       const v = [
@@ -590,7 +623,95 @@ describe('marked as "Demnächst lernen" (learnSoon)', () => {
         settings: { ...base, learnSoon: [marked] },
         now,
       });
-      expect(id(p)).toBe(`${early}:de-es`);
+      expect(id(p)).toBe(`${marked}:de-es`);
+    });
+
+    it("A, B, C marked, then many newcomers: C, B, A, then newcomers by position, then the rest", () => {
+      const [a, b, c] = sorted.slice(-3); // the last positions among the old entries
+      const rest = old.filter((v) => ![a, b, c].includes(v.id));
+      const newcomers = ids(50, "n").map((i) =>
+        vocab(i, { added: "2026-12-05" }),
+      );
+      // Precondition of the case: newcomers have earlier positions than the marked entries.
+      expect(Math.min(...newcomers.map((v) => position(v.id, 1)))).toBeLessThan(
+        position(a, 1),
+      );
+      const settings = { ...base, learnSoon: [a, b, c] };
+      const seen = pickSequence(
+        3 + 50 + 5,
+        { vocab: [...old, ...newcomers], settings },
+        now,
+      );
+      // A picked card locks its other direction for the day, so only de-es shows up here.
+      const expected = [
+        c,
+        b,
+        a,
+        ...byPosition(newcomers.map((v) => v.id)),
+        ...byPosition(rest.map((v) => v.id)).slice(0, 5),
+      ].map((i) => `${i}:de-es`);
+      expect(seen).toEqual(expected);
+    });
+
+    it("newcomer and marked at once: group of the marked entries, in marking order", () => {
+      const n1 = vocab("n1", { added: "2026-12-05" });
+      const n2 = vocab("n2", { added: "2026-12-05" });
+      const other = vocab("n3", { added: "2026-12-05" });
+      const v = [...old, n1, n2, other];
+      const settings = { ...base, learnSoon: ["n1", "n2"] };
+      expect(pickSequence(2, { vocab: v, settings }, now)).toEqual([
+        "n2:de-es",
+        "n1:de-es",
+      ]);
+      expect(id(pick({ vocab: v, settings, now }))).toBe("n2:de-es");
+    });
+  });
+
+  describe("directions (SPEC §3.3c)", () => {
+    const [a, b, c] = sorted.slice(-3);
+    const settings = withSoon([a, b, c]);
+
+    it("C has a de-es card rated today: B, A in de-es, es-de of C stays locked", () => {
+      const cards = [
+        rev(c, "de-es", TOMORROW_4 + 2 * DAY, {
+          introduced: TODAY_4 + MIN,
+          lastReviewed: TODAY_4 + MIN,
+        }),
+      ];
+      expect(pickSequence(2, { vocab: old, settings, cards })).toEqual([
+        `${b}:de-es`,
+        `${a}:de-es`,
+      ]);
+    });
+
+    it.each([
+      ["both directions", "both" as const],
+      ["only es-de", "es-de" as const],
+    ])("two days later, %s: es-de in the order C, B, A", (_n, direction) => {
+      const cards = [a, b, c].map((i) => released(i, "de-es"));
+      const seen = pickSequence(3, {
+        vocab: old,
+        settings,
+        cards,
+        filters: { direction },
+      });
+      expect(seen).toEqual([c, b, a].map((i) => `${i}:es-de`));
+    });
+
+    it("D marked later: D de-es comes before the es-de cards of C, B, A", () => {
+      const d = sorted[sorted.length - 4];
+      const cards = [a, b, c].map((i) => released(i, "de-es"));
+      const seen = pickSequence(4, {
+        vocab: old,
+        settings: withSoon([a, b, c, d]),
+        cards,
+      });
+      expect(seen).toEqual([
+        `${d}:de-es`,
+        `${c}:es-de`,
+        `${b}:es-de`,
+        `${a}:es-de`,
+      ]);
     });
   });
 

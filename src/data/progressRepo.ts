@@ -25,7 +25,7 @@ export async function resetProgress(): Promise<Settings> {
 }
 
 /**
- * „Demnächst lernen“ (SPEC §3.3b, §14.7): löscht beide Karten der Vokabel und merkt sie vor
+ * „Demnächst lernen“ (SPEC §3.3b, §3.3c, §14.7, §14.8): löscht beide Karten der Vokabel und merkt sie vor
  * (`Settings.learnSoon`). Alles in **einer** Transaktion über `cards` und `settings`, damit nie ein
  * halber Zustand bleibt. Ob die ID im Vokabelbestand existiert, wird nicht geprüft. Gibt den
  * gespeicherten Einstellungs-Datensatz zurück und ob die Vokabel Lernstand hatte.
@@ -50,9 +50,8 @@ export async function markLearnSoon(
   const learnSoon = current.learnSoon ?? [];
   const next: Settings = {
     ...current,
-    learnSoon: learnSoon.includes(vocabId)
-      ? learnSoon
-      : [...learnSoon, vocabId],
+    // immer ans Ende: erneutes Vormerken rückt das Wort nach vorn (SPEC §3.3c, §14.8)
+    learnSoon: [...learnSoon.filter((id) => id !== vocabId), vocabId],
   };
   await Promise.all([
     ...keys.map((k) => cards.delete(k)),
