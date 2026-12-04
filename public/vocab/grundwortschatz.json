@@ -8399,5 +8399,45 @@
     "note": "Füllwort ohne feste Übersetzung: leitet eine Antwort ein oder gibt Zeit zum Nachdenken. In Mexiko und Guatemala sehr häufig, auch am Satzende (ándale pues = na gut, einverstanden). Verstärkend: ¡Pues claro! = Na klar!",
     "gender": null,
     "plural": null
+  },
+  {
+    "id": "v1406",
+    "de": ["sich rasieren"],
+    "es": "afeitarse",
+    "pos": "verb",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-04",
+    "example": {
+      "es": "Mi esposo se afeita todas las mañanas.",
+      "de": "Mein Mann rasiert sich jeden Morgen."
+    },
+    "note": null,
+    "gender": null,
+    "plural": null,
+    "verb": {
+      "tags": [],
+      "reflexive": true
+    }
+  },
+  {
+    "id": "v1407",
+    "de": ["sich zurechtmachen", "sich fertig machen"],
+    "es": "arreglarse",
+    "pos": "verb",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-04",
+    "example": {
+      "es": "Me arreglo en diez minutos y nos vamos.",
+      "de": "Ich mache mich in zehn Minuten fertig, dann gehen wir."
+    },
+    "note": "Auch: sich regeln (Ya se arregló = Das hat sich erledigt). Ohne -se: arreglar = reparieren.",
+    "gender": null,
+    "plural": null,
+    "verb": {
+      "tags": [],
+      "reflexive": true
+    }
   }
 ]
