@@ -190,14 +190,17 @@ export function pickNext(input: PickInput): NextPick | null {
     (c) => visible.has(c.vocabId) && dirs.includes(c.dir),
   );
 
-  // New candidates (both locks applied), priority entries first, then by position. Priority:
-  // newcomers and entries marked "Demnächst lernen" (SPEC §3.3b, §12.1), one group.
+  // New candidates (both locks applied), strictly in three groups (SPEC §3.3c, §14.8):
+  // 0 = marked "Demnächst lernen" (last marked first), 1 = newcomer (SPEC §12.1) and not marked,
+  // 2 = all others. Groups 1 and 2 by position.
   const isNewcomer = (v: Vocab) => v.added > startedKey;
-  const soon = new Set(settings.learnSoon ?? []);
+  // Index in the marking order (last marked = highest index); a duplicate counts with its last index.
+  const soonIndex = new Map<string, number>();
+  (settings.learnSoon ?? []).forEach((id, i) => soonIndex.set(id, i));
   const newCandidates: {
     vocabId: string;
     dir: Direction;
-    priority: boolean;
+    group: 0 | 1 | 2;
   }[] = [];
   for (const v of visible.values()) {
     for (const dir of dirs) {
@@ -205,15 +208,16 @@ export function pickNext(input: PickInput): NextPick | null {
       newCandidates.push({
         vocabId: v.id,
         dir,
-        priority: isNewcomer(v) || soon.has(v.id),
+        group: soonIndex.has(v.id) ? 0 : isNewcomer(v) ? 1 : 2,
       });
     }
   }
-  newCandidates.sort(
-    (a, b) =>
-      Number(b.priority) - Number(a.priority) ||
-      compareOrder(order(a.vocabId, a.dir), order(b.vocabId, b.dir)),
-  );
+  newCandidates.sort((a, b) => {
+    if (a.group !== b.group) return a.group - b.group;
+    if (a.group === 0 && a.vocabId !== b.vocabId)
+      return soonIndex.get(b.vocabId)! - soonIndex.get(a.vocabId)!;
+    return compareOrder(order(a.vocabId, a.dir), order(b.vocabId, b.dir));
+  });
   const newAllowed = countIntroducedToday(input.cards, now) < newLimit;
 
   const danger = (c: Card) =>

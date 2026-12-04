@@ -62,8 +62,9 @@ export interface Settings {
   /** First creation of the settings record in ms (SPEC §12.1, Neuzugang). */
   startedAt: number;
   /**
-   * IDs of vocabulary entries marked "Demnächst lernen" (SPEC §3.3b), without duplicates, order
-   * irrelevant. Optional: records of earlier versions lack it, read it as `learnSoon ?? []`.
+   * IDs of vocabulary entries marked "Demnächst lernen" (SPEC §3.3b), without duplicates, in
+   * marking order: the last marked one at the end (SPEC §3.3c, §14.8). Optional: records of
+   * earlier versions lack it, read it as `learnSoon ?? []`.
    */
   learnSoon?: string[];
 }

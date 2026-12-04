@@ -107,12 +107,20 @@ describe("markLearnSoon", () => {
     expect(await getAllCards()).toEqual(cards);
   });
 
-  it("the same id twice: stored once; several ids are collected", async () => {
+  it("the same id twice in a row: stored once; several ids are collected in marking order", async () => {
     await markLearnSoon("v1");
     await markLearnSoon("v1");
     expect((await getSettings()).learnSoon).toEqual(["v1"]);
     await markLearnSoon("v2");
     expect((await getSettings()).learnSoon).toEqual(["v1", "v2"]);
+  });
+
+  it("marking again moves the id to the end (SPEC §3.3c)", async () => {
+    await markLearnSoon("v1");
+    await markLearnSoon("v2");
+    const { settings } = await markLearnSoon("v1");
+    expect(settings.learnSoon).toEqual(["v2", "v1"]);
+    expect((await getSettings()).learnSoon).toEqual(["v2", "v1"]);
   });
 
   it("a second tap deletes a card that was learned in between and keeps the mark", async () => {
@@ -155,6 +163,15 @@ describe("markLearnSoon", () => {
     it("markLearnSoon only adds learnSoon", async () => {
       const { settings } = await markLearnSoon("v1");
       expect(settings).toEqual({ ...old, learnSoon: ["v1"] });
+    });
+
+    it("duplicates in the stored list (artificial): marking again leaves one entry at the end, other fields unchanged", async () => {
+      await (
+        await getDb()
+      ).put("settings", { ...old, learnSoon: ["v1", "v2", "v1"] }, "main");
+      const { settings } = await markLearnSoon("v1");
+      expect(settings).toEqual({ ...old, learnSoon: ["v2", "v1"] });
+      expect(await getSettings()).toEqual(settings);
     });
 
     it("saveSettings keeps learnSoon", async () => {

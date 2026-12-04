@@ -1619,8 +1619,9 @@ async function main() {
   );
   await send("Emulation.clearDeviceMetricsOverride");
 
-  // 8e10. Demnächst lernen (SPEC §3.3b, §14.7): Button auf der Detailseite, direkt nach dem
-  // Beispielsatz. Nie gelerntes Wort: nur vorgemerkt. Wort mit Lernstand: beide Cards gelöscht.
+  // 8e10. Demnächst lernen (SPEC §3.3b, §3.3c, §14.7, §14.8): Button auf der Detailseite, direkt
+  // nach dem Beispielsatz. Nie gelerntes Wort: nur vorgemerkt. Wort mit Lernstand: beide Cards
+  // gelöscht. learnSoon steht in der Reihenfolge des Vormerkens, erneutes Vormerken rückt ans Ende.
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
     height: 800,
@@ -1727,9 +1728,30 @@ async function main() {
     (await statusText()) ===
       "Lernstand zurückgesetzt. Das Wort kommt bei den nächsten neuen Karten." &&
       (await storedCards()).join(",") === "v0003|de-es" &&
-      JSON.stringify((await learnSoonIds())?.slice().sort()) ===
-        '["v0001","v0002"]',
+      JSON.stringify(await learnSoonIds()) === '["v0002","v0001"]',
     `${await statusText()} / ${(await storedCards()).join(",")} / ${JSON.stringify(await learnSoonIds())}`,
+  );
+
+  // Erneutes Vormerken des zuerst vorgemerkten Worts rückt es ans Ende (§3.3c)
+  await send("Page.navigate", { url: `${BASE}#/dictionary/v0002` });
+  await waitFor(
+    `location.hash === "#/dictionary/v0002" && document.querySelector(".word-head, h1")?.textContent`,
+    "Detailseite v0002 erneut",
+  );
+  await sleep(200);
+  await waitFor(
+    `${learnSoonButton} && document.querySelector(".learn-soon [role=status]") === null`,
+    "Button v0002 erneut, ohne Meldung",
+  );
+  await evaluate(`${learnSoonButton}.click()`);
+  await waitFor(
+    `document.querySelector(".learn-soon [role=status]")`,
+    "Meldung v0002 erneut",
+  );
+  check(
+    "Demnächst lernen: erneutes Vormerken rückt das Wort ans Ende der Liste (learnSoon = [v0001, v0002])",
+    JSON.stringify(await learnSoonIds()) === '["v0001","v0002"]',
+    JSON.stringify(await learnSoonIds()),
   );
 
   // Erneutes Öffnen der Seite: Meldung weg; unbekannte ID: kein Button
