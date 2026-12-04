@@ -50,8 +50,10 @@ export type DirectionSetting = Direction | "both";
 export type CardStatus = "new" | "learning" | "mature";
 export type Grade = "again" | "good";
 
-// Settings und Card sind gespeicherte Nutzerdaten (IndexedDB). Es gibt aktive Nutzer: Änderungen
-// an den Feldern brauchen eine Migration (SPEC §10.4, DB_VERSION in data/db.ts).
+// Settings und Card sind gespeicherte Nutzerdaten (IndexedDB). Es gibt aktive Nutzer (SPEC §10.4):
+// Ein neues optionales Feld, das beim Lesen tolerant behandelt wird, braucht keinen Versionssprung
+// (DB_VERSION in data/db.ts). Neue Pflichtfelder, umbenannte oder entfernte Felder und geänderte
+// Bedeutungen brauchen eine Migration.
 export interface Settings {
   maxLevel: Level;
   theme: "system" | "light" | "dark";
@@ -59,6 +61,11 @@ export interface Settings {
   orderSeed: number;
   /** First creation of the settings record in ms (SPEC §12.1, Neuzugang). */
   startedAt: number;
+  /**
+   * IDs of vocabulary entries marked "Demnächst lernen" (SPEC §3.3b), without duplicates, order
+   * irrelevant. Optional: records of earlier versions lack it, read it as `learnSoon ?? []`.
+   */
+  learnSoon?: string[];
 }
 
 /** The two fields a user can change (SPEC §10.2). */

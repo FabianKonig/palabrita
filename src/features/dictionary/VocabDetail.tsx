@@ -7,6 +7,7 @@ import { GENDER_LABEL } from "../../domain/gender";
 import { hasSlot, type FormSlot } from "../../domain/forms";
 import { LEVEL_ORDER } from "../../domain/types";
 import { useAppData } from "../../hooks/useAppData";
+import { LearnSoonButton } from "./LearnSoonButton";
 
 /** Forms to highlight, handed over by a form hit of the dictionary (router state, this visit only). */
 function highlightOf(state: unknown): FormSlot[] | undefined {
@@ -103,6 +104,8 @@ export function VocabDetail() {
         <span className="example">{entry.example.es}</span>
         <span className="example-de">{entry.example.de}</span>
       </blockquote>
+
+      <LearnSoonButton key={entry.id} vocabId={entry.id} />
     </>
   );
 

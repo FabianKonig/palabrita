@@ -1619,6 +1619,169 @@ async function main() {
   );
   await send("Emulation.clearDeviceMetricsOverride");
 
+  // 8e10. Demnächst lernen (SPEC §3.3b, §14.7): Button auf der Detailseite, direkt nach dem
+  // Beispielsatz. Nie gelerntes Wort: nur vorgemerkt. Wort mit Lernstand: beide Cards gelöscht.
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 800,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  const learnSoonIds = () =>
+    evaluate<string[] | null>(
+      `new Promise((resolve, reject) => {
+        const open = indexedDB.open("palabrita");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const req = db.transaction("settings").objectStore("settings").get("main");
+          req.onsuccess = () => { db.close(); resolve(req.result?.learnSoon ?? null); };
+          req.onerror = () => reject(req.error);
+        };
+      })`,
+    );
+  const storedCards = async () =>
+    (await idb(
+      `store.getAllKeys().onsuccess = (e) => { out = e.target.result.map((k) => k.join("|")).sort(); };`,
+    )) as string[];
+  const learnSoonButton = `[...document.querySelectorAll("button")].find((b) => b.textContent.trim() === "Demnächst lernen")`;
+  const statusText = () =>
+    evaluate<string>(
+      `document.querySelector(".learn-soon [role=status]")?.textContent ?? ""`,
+    );
+
+  await idb(`store.clear();
+    for (const [id, dir] of [["v0001", "de-es"], ["v0001", "es-de"], ["v0003", "de-es"]]) store.put({
+      vocabId: id, dir, due: Date.now() + 5 * 86400000, interval: 5, ease: 2.5, reps: 4, lapses: 1,
+      lastReviewed: Date.now() - 86400000, introduced: Date.now() - 9 * 86400000, state: "mature",
+    });`);
+
+  // Nie gelerntes Wort
+  await send("Page.navigate", { url: `${BASE}#/dictionary/v0002` });
+  await waitFor(`${learnSoonButton}`, "Button Demnächst lernen");
+  const lsLayout = await evaluate<{
+    height: number;
+    afterExample: boolean;
+    secondary: boolean;
+    full: boolean;
+  }>(`(() => {
+    const b = ${learnSoonButton};
+    const ex = document.querySelector(".example-box");
+    return {
+      height: Math.round(b.getBoundingClientRect().height),
+      afterExample: ex.nextElementSibling?.contains(b) === true,
+      secondary: b.classList.contains("secondary"),
+      full: b.getBoundingClientRect().width > 0.9 * document.querySelector(".screen").clientWidth,
+    };
+  })()`);
+  check(
+    "Demnächst lernen: Button im Zweitbutton-Stil, ≥ 48 px hoch, nicht in voller Breite, nach dem Beispielsatz",
+    lsLayout.height >= 48 &&
+      lsLayout.secondary &&
+      !lsLayout.full &&
+      lsLayout.afterExample,
+    JSON.stringify(lsLayout),
+  );
+  check(
+    "Demnächst lernen: ohne Tipp keine Meldung und keine Vormerkung",
+    (await statusText()) === "" && (await learnSoonIds()) === null,
+  );
+  await evaluate(`${learnSoonButton}.click()`);
+  await waitFor(
+    `document.querySelector(".learn-soon [role=status]")`,
+    "Meldung",
+  );
+  check(
+    "Demnächst lernen: nie gelerntes Wort zeigt „Vorgemerkt. …“, ID steht in learnSoon",
+    (await statusText()) ===
+      "Vorgemerkt. Das Wort kommt bei den nächsten neuen Karten." &&
+      JSON.stringify(await learnSoonIds()) === '["v0002"]',
+    `${await statusText()} / ${JSON.stringify(await learnSoonIds())}`,
+  );
+  check(
+    "Demnächst lernen: Button bleibt bedienbar, Cards anderer Wörter bleiben",
+    (await evaluate<boolean>(`!${learnSoonButton}.disabled`)) &&
+      (await storedCards()).join(",") === "v0001|de-es,v0001|es-de,v0003|de-es",
+    (await storedCards()).join(","),
+  );
+
+  // Wechsel zu einem Wort mit Lernstand: die Meldung ist weg
+  await send("Page.navigate", { url: `${BASE}#/dictionary/v0001` });
+  await waitFor(
+    `location.hash === "#/dictionary/v0001" && document.querySelector(".word-head, h1")?.textContent`,
+    "Detailseite v0001",
+  );
+  await sleep(200);
+  check(
+    "Demnächst lernen: nach dem Wechsel zu einem anderen Wort ist die Meldung weg",
+    (await statusText()) === "" &&
+      (await evaluate<boolean>(`!${learnSoonButton}.disabled`)),
+  );
+  await evaluate(`${learnSoonButton}.click()`);
+  await waitFor(
+    `document.querySelector(".learn-soon [role=status]")`,
+    "Meldung v0001",
+  );
+  check(
+    "Demnächst lernen: Wort mit Lernstand zeigt „Lernstand zurückgesetzt. …“, beide Cards gelöscht, andere bleiben",
+    (await statusText()) ===
+      "Lernstand zurückgesetzt. Das Wort kommt bei den nächsten neuen Karten." &&
+      (await storedCards()).join(",") === "v0003|de-es" &&
+      JSON.stringify((await learnSoonIds())?.slice().sort()) ===
+        '["v0001","v0002"]',
+    `${await statusText()} / ${(await storedCards()).join(",")} / ${JSON.stringify(await learnSoonIds())}`,
+  );
+
+  // Erneutes Öffnen der Seite: Meldung weg; unbekannte ID: kein Button
+  await send("Page.navigate", { url: `${BASE}#/dictionary` });
+  await waitFor(
+    `document.querySelector(".vocab-list")`,
+    "Verzeichnis (Vormerken)",
+  );
+  await send("Page.navigate", { url: `${BASE}#/dictionary/v0001` });
+  await waitFor(`${learnSoonButton}`, "Button erneut");
+  check(
+    "Demnächst lernen: beim erneuten Öffnen der Seite ist die Meldung weg",
+    (await statusText()) === "",
+  );
+  await send("Page.navigate", { url: `${BASE}#/dictionary/gibtsnicht` });
+  await waitFor(
+    `/Nicht gefunden/.test(document.body.innerText)`,
+    "Nicht gefunden",
+  );
+  check(
+    "Demnächst lernen: „Nicht gefunden“ hat keinen Button",
+    !(await evaluate<boolean>(`Boolean(${learnSoonButton})`)),
+  );
+
+  // Aufräumen: Vormerkungen entfernen, damit spätere Prüfungen unbeeinflusst bleiben.
+  await evaluate(`new Promise((resolve, reject) => {
+    const open = indexedDB.open("palabrita");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const tx = db.transaction("settings", "readwrite");
+      const st = tx.objectStore("settings");
+      st.get("main").onsuccess = (e) => {
+        const rec = e.target.result;
+        delete rec.learnSoon;
+        st.put(rec, "main");
+      };
+      tx.oncomplete = () => { db.close(); resolve(null); };
+      tx.onerror = () => reject(tx.error);
+    };
+  })`);
+  await idb(`store.clear()`);
+  // Die geöffnete Seite hält die Einstellungen samt learnSoon im React-Zustand: neu laden, damit
+  // die folgenden Sitzungen ohne Vormerkungen starten.
+  await send("Page.navigate", { url: BASE });
+  await evaluate("location.reload()");
+  await waitFor(
+    `document.querySelector(".study-tile")`,
+    "Lernen nach Vormerken",
+  );
+  await send("Emulation.clearDeviceMetricsOverride");
+
   // 8g. Speech button on the detail page (voice availability depends on the machine).
   await send("Page.navigate", { url: `${BASE}#/dictionary` });
   await waitFor(`document.querySelector('input[type="search"]')`, "Suche");

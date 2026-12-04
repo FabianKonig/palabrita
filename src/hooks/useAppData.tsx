@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { resetProgress } from "../data/progressRepo";
+import { markLearnSoon, resetProgress } from "../data/progressRepo";
 import { getSettings, saveSettings } from "../data/settingsRepo";
 import { loadVocab } from "../data/vocabRepo";
 import type { Settings, SettingsPatch, Topic, Vocab } from "../domain/types";
@@ -20,6 +20,11 @@ interface AppData {
   updateSettings: (patch: SettingsPatch) => Promise<void>;
   /** Deletes all progress (SPEC §10.3) and shows the new settings record. */
   resetProgress: () => Promise<void>;
+  /**
+   * Deletes both cards of the entry and marks it "Demnächst lernen" (SPEC §3.3b). Resolves to
+   * whether it had progress. Errors are passed on to the caller.
+   */
+  markLearnSoon: (vocabId: string) => Promise<boolean>;
 }
 
 type State =
@@ -75,6 +80,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setState((s) => (s.status === "ready" ? { ...s, settings: saved } : s));
   }, []);
 
+  const learnSoon = useCallback(async (vocabId: string) => {
+    const { settings: saved, hadProgress } = await markLearnSoon(vocabId);
+    setState((s) => (s.status === "ready" ? { ...s, settings: saved } : s));
+    return hadProgress;
+  }, []);
+
   const data = useMemo<AppData | null>(
     () =>
       state.status === "ready"
@@ -84,9 +95,10 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
             settings: state.settings,
             updateSettings,
             resetProgress: resetAll,
+            markLearnSoon: learnSoon,
           }
         : null,
-    [state, updateSettings, resetAll],
+    [state, updateSettings, resetAll, learnSoon],
   );
 
   if (state.status === "loading")

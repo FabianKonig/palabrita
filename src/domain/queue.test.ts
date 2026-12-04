@@ -24,7 +24,10 @@ const TOMORROW_4 = startOfDay("2026-01-16");
 const YESTERDAY = new Date(2026, 0, 14, 10, 0).getTime();
 const LONG_AGO = new Date(2026, 0, 1, 10, 0).getTime();
 
-const SETTINGS: Pick<Settings, "maxLevel" | "orderSeed" | "startedAt"> = {
+const SETTINGS: Pick<
+  Settings,
+  "maxLevel" | "orderSeed" | "startedAt" | "learnSoon"
+> = {
   maxLevel: "B1",
   orderSeed: 1,
   startedAt: LONG_AGO,
@@ -523,6 +526,166 @@ describe("newcomers", () => {
     );
     const p = pick({ settings, vocab: [...old, ...fresh], now });
     expect(id(p)).toBe(`${byPosition(fresh.map((x) => x.id))[0]}:de-es`);
+  });
+});
+
+describe('marked as "Demnächst lernen" (learnSoon)', () => {
+  // Old entries, none a newcomer. `last` has the last position, `first` the first.
+  const old = ids(20, "o").map((i) => vocab(i));
+  const sorted = byPosition(old.map((x) => x.id));
+  const first = sorted[0];
+  const last = sorted[sorted.length - 1];
+  const withSoon = (learnSoon: string[]) => ({ ...SETTINGS, learnSoon });
+
+  it("a marked entry that is no newcomer comes first, although its position is last", () => {
+    expect(id(pick({ vocab: old }))).toBe(`${first}:de-es`);
+    expect(id(pick({ vocab: old, settings: withSoon([last]) }))).toBe(
+      `${last}:de-es`,
+    );
+  });
+
+  it("several marked entries: before all others, in position order, not marking order", () => {
+    const [a, b, c] = sorted.slice(-3);
+    for (const marks of [
+      [a, b, c],
+      [c, b, a],
+    ]) {
+      const settings = withSoon(marks);
+      const cards: Card[] = [];
+      const seen: string[] = [];
+      // Each picked word gets a locked card pair so the next candidate shows up.
+      for (let i = 0; i < 3; i++) {
+        const p = pick({ vocab: old, settings, cards });
+        if (!p || p.kind === "done") throw new Error("expected a card");
+        seen.push(p.item.vocabId);
+        cards.push(
+          rev(p.item.vocabId, "de-es", TOMORROW_4 + 2 * DAY),
+          rev(p.item.vocabId, "es-de", TOMORROW_4 + 2 * DAY),
+        );
+      }
+      expect(seen).toEqual([a, b, c]);
+    }
+  });
+
+  describe("one group with newcomers", () => {
+    const started = new Date(2026, 11, 1, 10, 0).getTime();
+    const now = new Date(2026, 11, 10, 10, 0).getTime();
+    const base = { ...SETTINGS, startedAt: started };
+    const [x, y] = ["x1", "y1"];
+    const [early, late] = byPosition([x, y]);
+
+    it.each([
+      ["marked entry earlier than the newcomer", true],
+      ["newcomer earlier than the marked entry", false],
+    ])("%s: the position decides", (_name, markedIsEarly) => {
+      const marked = markedIsEarly ? early : late;
+      const newcomer = markedIsEarly ? late : early;
+      const v = [
+        ...old,
+        vocab(marked),
+        vocab(newcomer, { added: "2026-12-05" }),
+      ];
+      const p = pick({
+        vocab: v,
+        settings: { ...base, learnSoon: [marked] },
+        now,
+      });
+      expect(id(p)).toBe(`${early}:de-es`);
+    });
+  });
+
+  it("missing or empty learnSoon behaves like before", () => {
+    const plain = pick({ vocab: old });
+    expect(pick({ vocab: old, settings: withSoon([]) })).toEqual(plain);
+    expect(
+      pick({ vocab: old, settings: { ...SETTINGS, learnSoon: undefined } }),
+    ).toEqual(plain);
+  });
+
+  it("only one direction has progress: the new direction comes before the other new words", () => {
+    // de-es is a review card, not due, rated before today: es-de is released.
+    const cards = [rev(last, "de-es", TOMORROW_4 + 3 * DAY)];
+    const p = pick({ vocab: old, cards, settings: withSoon([last]) });
+    expect(id(p)).toBe(`${last}:es-de`);
+    // without the mark, another word comes first
+    expect(id(pick({ vocab: old, cards }))).toBe(`${first}:de-es`);
+  });
+
+  it("above the highest level: not picked", () => {
+    const v = [
+      ...old.filter((x) => x.id !== last),
+      vocab(last, { level: "B1" }),
+    ];
+    const p = pick({
+      vocab: v,
+      settings: { ...withSoon([last]), maxLevel: "A2" },
+    });
+    expect(id(p)).toBe(
+      `${byPosition(v.filter((x) => x.id !== last).map((x) => x.id))[0]}:de-es`,
+    );
+  });
+
+  it("outside the session filter: not picked", () => {
+    const v = [
+      ...old.filter((x) => x.id !== last),
+      vocab(last, { topic: "orte" }),
+    ];
+    const p = pick({
+      vocab: v,
+      settings: withSoon([last]),
+      filters: { direction: "both", topic: "essen" },
+    });
+    expect(id(p)).not.toContain(last);
+  });
+
+  it("only the session direction: only that direction comes", () => {
+    const p = pick({
+      vocab: old,
+      settings: withSoon([last]),
+      filters: { direction: "es-de" },
+    });
+    expect(id(p)).toBe(`${last}:es-de`);
+  });
+
+  it("an unknown id is ignored", () => {
+    expect(id(pick({ vocab: old, settings: withSoon(["gone"]) }))).toBe(
+      `${first}:de-es`,
+    );
+  });
+
+  it("daily limit reached: the marked entry does not come", () => {
+    const today = ids(20, "t").map((i) =>
+      rev(i, "de-es", TOMORROW_4 + DAY, {
+        introduced: TODAY_4 + 60 * MIN,
+        lastReviewed: TODAY_4 + 60 * MIN,
+      }),
+    );
+    const v = [...ids(20, "t").map((i) => vocab(i)), vocab("x1")];
+    expect(
+      pick({ vocab: v, cards: today, settings: withSoon(["x1"]) }),
+    ).toEqual({ kind: "done", moreNew: true });
+    expect(
+      id(
+        pick({
+          vocab: v,
+          cards: today,
+          settings: withSoon(["x1"]),
+          newLimit: 30,
+        }),
+      ),
+    ).toBe("x1:de-es");
+  });
+
+  it("mixing: with due reviews and fewer than 4 since the last new card, a review comes first", () => {
+    const cards = [rev("r1", "de-es", NOW - DAY, { lastReviewed: YESTERDAY })];
+    const v = [vocab("r1"), ...old];
+    const settings = withSoon([last]);
+    expect(id(pick({ vocab: v, cards, settings, reviewsSinceNew: 3 }))).toBe(
+      "r1:de-es",
+    );
+    expect(
+      id(pick({ vocab: v, cards, settings, reviewsSinceNew: REVIEWS_PER_NEW })),
+    ).toBe(`${last}:de-es`);
   });
 });
 
