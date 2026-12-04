@@ -1772,6 +1772,14 @@ async function main() {
     };
   })`);
   await idb(`store.clear()`);
+  // Die geöffnete Seite hält die Einstellungen samt learnSoon im React-Zustand: neu laden, damit
+  // die folgenden Sitzungen ohne Vormerkungen starten.
+  await send("Page.navigate", { url: BASE });
+  await evaluate("location.reload()");
+  await waitFor(
+    `document.querySelector(".study-tile")`,
+    "Lernen nach Vormerken",
+  );
   await send("Emulation.clearDeviceMetricsOverride");
 
   // 8g. Speech button on the detail page (voice availability depends on the machine).

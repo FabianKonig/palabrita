@@ -597,10 +597,6 @@ body:has(.session-bar) .screen {
   margin: 16px 0;
 }
 
-.learn-soon > .btn {
-  min-height: 48px;
-}
-
 .learn-soon > .notice {
   margin: 12px 0 0;
 }
