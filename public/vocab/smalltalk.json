@@ -2265,5 +2265,53 @@
     "note": "Für Haare in Mexiko meist lacio (pelo lacio). Nicht verwechseln mit listo (bereit, schlau).",
     "gender": null,
     "plural": null
+  },
+  {
+    "id": "v1412",
+    "de": ["Klatsch", "Tratsch", "Gerücht"],
+    "es": "el chisme",
+    "pos": "noun",
+    "level": "B1",
+    "topic": "smalltalk",
+    "added": "2026-12-07",
+    "example": {
+      "es": "En el pueblo todos conocen los chismes de los vecinos.",
+      "de": "Im Dorf kennt jeder den Klatsch über die Nachbarn."
+    },
+    "note": "Wer gern tratscht: chismoso, chismosa. Tratschen: chismear.",
+    "gender": "m",
+    "plural": "los chismes"
+  },
+  {
+    "id": "v1415",
+    "de": ["Scherz", "Spaß"],
+    "es": "la broma",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-07",
+    "example": {
+      "es": "No te enojes, es una broma.",
+      "de": "Sei nicht sauer, das ist ein Scherz."
+    },
+    "note": "En broma = im Scherz. Ein Witz zum Erzählen: el chiste.",
+    "gender": "f",
+    "plural": "las bromas"
+  },
+  {
+    "id": "v1421",
+    "de": ["Was ist der Unterschied zwischen … und …?"],
+    "es": "¿Cuál es la diferencia entre … y …?",
+    "pos": "phrase",
+    "level": "A2",
+    "topic": "smalltalk",
+    "added": "2026-12-07",
+    "example": {
+      "es": "¿Cuál es la diferencia entre un taco y una quesadilla?",
+      "de": "Was ist der Unterschied zwischen einem Taco und einer Quesadilla?"
+    },
+    "note": "Vor ser fragt man mit cuál, nicht mit qué.",
+    "gender": null,
+    "plural": null
   }
 ]

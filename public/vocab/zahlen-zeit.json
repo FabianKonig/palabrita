@@ -1110,5 +1110,41 @@
     "note": "Mit que und Präsens heißt es seit langem: Hace mucho tiempo que vivo aquí. = Ich wohne schon lange hier. Kurz: hace mucho.",
     "gender": null,
     "plural": null
+  },
+  {
+    "id": "v1416",
+    "de": ["Datum"],
+    "es": "la fecha",
+    "pos": "noun",
+    "level": "A1",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-07",
+    "example": {
+      "es": "¿Qué fecha es hoy?",
+      "de": "Welches Datum ist heute?"
+    },
+    "note": "Auf Formularen: fecha de nacimiento = Geburtsdatum.",
+    "gender": "f",
+    "plural": "las fechas"
+  },
+  {
+    "id": "v1420",
+    "de": ["wecken"],
+    "es": "despertar",
+    "pos": "verb",
+    "level": "B1",
+    "topic": "zahlen-zeit",
+    "added": "2026-12-07",
+    "example": {
+      "es": "¿Me despiertas a las siete, por favor?",
+      "de": "Weckst du mich bitte um sieben?"
+    },
+    "note": "Selbst aufwachen: despertarse. Wach: despierto (Ya estoy despierto).",
+    "gender": null,
+    "plural": null,
+    "verb": {
+      "tags": ["ie"],
+      "reflexive": false
+    }
   }
 ]

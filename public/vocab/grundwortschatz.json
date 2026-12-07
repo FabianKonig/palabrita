@@ -435,7 +435,7 @@
       "es": "Perdí el autobús por cinco minutos.",
       "de": "Ich habe den Bus um fünf Minuten verpasst."
     },
-    "note": "perderse = sich verlaufen.",
+    "note": "perderse = sich verlaufen. Nicht verwechseln mit pedir (bitten, bestellen): pierdo – pido.",
     "gender": null,
     "plural": null,
     "verb": {
@@ -4210,7 +4210,7 @@
       "es": "Este restaurante es el mejor del barrio.",
       "de": "Dieses Restaurant ist das beste im Viertel."
     },
-    "note": "Gleiche Form für m/f; Plural: mejores.",
+    "note": "Steigerung von bueno und bien: mejor que = besser als. Gleiche Form für m/f; Plural: mejores.",
     "gender": null,
     "plural": null
   },
@@ -4226,7 +4226,7 @@
       "es": "Hoy me siento peor que ayer.",
       "de": "Heute fühle ich mich schlechter als gestern."
     },
-    "note": "Plural: peores.",
+    "note": "Steigerung von malo und mal: peor que = schlechter, schlimmer als. Als Steigerung von mal sagt man peor, nicht más mal: Hoy estoy peor. Plural: peores.",
     "gender": null,
     "plural": null
   },
@@ -8439,5 +8439,73 @@
       "tags": [],
       "reflexive": true
     }
+  },
+  {
+    "id": "v1413",
+    "de": ["kämpfen"],
+    "es": "luchar",
+    "pos": "verb",
+    "level": "B1",
+    "topic": "grundwortschatz",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Mis abuelos lucharon mucho por su familia.",
+      "de": "Meine Großeltern haben viel für ihre Familie gekämpft."
+    },
+    "note": "luchar por = kämpfen für oder um. Der Kampf: la lucha (auch in la lucha libre).",
+    "gender": null,
+    "plural": null,
+    "verb": {
+      "tags": [],
+      "reflexive": false
+    }
+  },
+  {
+    "id": "v1423",
+    "de": ["von vorn", "frontal"],
+    "es": "de frente",
+    "pos": "adv",
+    "level": "B1",
+    "topic": "grundwortschatz",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Para el pasaporte necesitan una foto de frente.",
+      "de": "Für den Pass brauchen Sie ein Foto von vorn."
+    },
+    "note": "Übertragen auch: offen, direkt (Te lo digo de frente = Ich sage es dir offen ins Gesicht). Nicht verwechseln mit enfrente (gegenüber).",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1424",
+    "de": ["mehr … als"],
+    "es": "más … que",
+    "pos": "phrase",
+    "level": "A1",
+    "topic": "grundwortschatz",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Guatemala es más pequeño que México.",
+      "de": "Guatemala ist kleiner als Mexiko."
+    },
+    "note": "Weniger … als: menos … que. Unregelmäßig: mejor (besser), peor (schlechter, schlimmer).",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1426",
+    "de": ["Es ist kein … mehr da.", "Es gibt kein … mehr."],
+    "es": "No queda…",
+    "pos": "phrase",
+    "level": "A2",
+    "topic": "grundwortschatz",
+    "added": "2026-12-07",
+    "example": {
+      "es": "No quedan tortillas, ¿compro más?",
+      "de": "Es sind keine Tortillas mehr da, soll ich welche kaufen?"
+    },
+    "note": "quedar = übrig sein. Im Plural: No quedan huevos. Oft mit ya: Ya no queda pan. ¿Cuánto queda? = Wie viel ist noch übrig?",
+    "gender": null,
+    "plural": null
   }
 ]

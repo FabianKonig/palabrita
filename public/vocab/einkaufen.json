@@ -1227,5 +1227,69 @@
     "note": null,
     "gender": "f",
     "plural": "las mercancías"
+  },
+  {
+    "id": "v1414",
+    "de": ["Kappe", "Schirmmütze"],
+    "es": "la gorra",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "einkaufen",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Llévate una gorra, el sol está muy fuerte.",
+      "de": "Nimm eine Kappe mit, die Sonne ist sehr stark."
+    },
+    "note": "Hut: el sombrero. Mütze ohne Schirm, etwa aus Wolle: el gorro.",
+    "gender": "f",
+    "plural": "las gorras"
+  },
+  {
+    "id": "v1418",
+    "de": ["offen", "geöffnet"],
+    "es": "abierto",
+    "pos": "adj",
+    "level": "A1",
+    "topic": "einkaufen",
+    "added": "2026-12-07",
+    "example": {
+      "es": "¿La farmacia está abierta los domingos?",
+      "de": "Hat die Apotheke sonntags geöffnet?"
+    },
+    "note": "Mit estar: La tienda está abierta. Abierto las 24 horas = rund um die Uhr geöffnet. Gegenstück: cerrado.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1419",
+    "de": ["geschlossen", "zu"],
+    "es": "cerrado",
+    "pos": "adj",
+    "level": "A1",
+    "topic": "einkaufen",
+    "added": "2026-12-07",
+    "example": {
+      "es": "El mercado está cerrado hoy.",
+      "de": "Der Markt ist heute geschlossen."
+    },
+    "note": "Mit estar. Gegenstück: abierto.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1425",
+    "de": ["Das steht dir.", "Das passt dir."],
+    "es": "Te queda bien.",
+    "pos": "phrase",
+    "level": "A2",
+    "topic": "einkaufen",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Esa camisa te queda muy bien.",
+      "de": "Das Hemd steht dir sehr gut."
+    },
+    "note": "quedar bien/mal = gut/schlecht stehen oder passen (Kleidung). Me queda grande = Es ist mir zu groß. Zu usted: Le queda bien.",
+    "gender": null,
+    "plural": null
   }
 ]

@@ -1110,5 +1110,21 @@
     "note": "Auch als Kosewort: mi corazón = mein Schatz.",
     "gender": "m",
     "plural": "los corazones"
+  },
+  {
+    "id": "v1422",
+    "de": ["Operation", "Chirurgie"],
+    "es": "la cirugía",
+    "pos": "noun",
+    "level": "B1",
+    "topic": "gesundheit",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Mi papá necesita una cirugía de rodilla.",
+      "de": "Mein Vater braucht eine Knieoperation."
+    },
+    "note": "Im Alltag auch: la operación. Schönheitsoperation: la cirugía plástica.",
+    "gender": "f",
+    "plural": "las cirugías"
   }
 ]
