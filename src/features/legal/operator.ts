@@ -3,7 +3,7 @@ export const OPERATOR = {
   name: "Fabian König",
   street: "Sandweg 34",
   city: "60316 Frankfurt am Main",
-  email: "palabrita.fk@mailbox.org",
+  email: "info.fabiankonig@mailbox.org",
   appUrl: "https://palabrita.fabiankonig.de/",
   /** Stand der Texte (Datenschutzerklärung und Impressum). */
   updated: "20. November 2026",
