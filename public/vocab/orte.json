@@ -1178,5 +1178,37 @@
     "note": "Für Kleidung, die chemisch gereinigt wird (Anzüge, Mäntel). Normale Wäsche: la lavandería.",
     "gender": "f",
     "plural": "las tintorerías"
+  },
+  {
+    "id": "v1409",
+    "de": ["hinten", "am Ende"],
+    "es": "al fondo",
+    "pos": "adv",
+    "level": "A2",
+    "topic": "orte",
+    "added": "2026-12-07",
+    "example": {
+      "es": "El baño está al fondo, a la derecha.",
+      "de": "Die Toilette ist hinten rechts."
+    },
+    "note": "Am hinteren Ende eines Raums, Gangs oder einer Straße: al fondo del pasillo = am Ende des Gangs.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1410",
+    "de": ["hinten", "nach hinten", "zurück"],
+    "es": "atrás",
+    "pos": "adv",
+    "level": "A2",
+    "topic": "orte",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Hay lugares libres atrás.",
+      "de": "Hinten sind noch Plätze frei."
+    },
+    "note": "Steht meist allein; hinter etwas: detrás de. In Lateinamerika hört man dafür auch atrás de (atrás de la iglesia).",
+    "gender": null,
+    "plural": null
   }
 ]

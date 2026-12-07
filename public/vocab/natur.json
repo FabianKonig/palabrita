@@ -1050,5 +1050,21 @@
     "note": "Regenzeit: la época de lluvias.",
     "gender": null,
     "plural": null
+  },
+  {
+    "id": "v1411",
+    "de": ["Wald"],
+    "es": "el bosque",
+    "pos": "noun",
+    "level": "A2",
+    "topic": "natur",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Detrás del pueblo hay un bosque de pinos.",
+      "de": "Hinter dem Dorf gibt es einen Kiefernwald."
+    },
+    "note": "Tropischer Regenwald: la selva. Bosque nuboso = Nebelwald.",
+    "gender": "m",
+    "plural": "los bosques"
   }
 ]

@@ -115,7 +115,7 @@
       "es": "Voy a pedir una sopa.",
       "de": "Ich werde eine Suppe bestellen."
     },
-    "note": null,
+    "note": "Nicht verwechseln mit perder (verlieren): pido – pierdo, pidió – perdió.",
     "gender": null,
     "plural": null,
     "verb": {
@@ -843,7 +843,7 @@
       "es": "Tengo hambre y quiero unos tacos.",
       "de": "Ich habe Hunger und möchte ein paar Tacos."
     },
-    "note": null,
+    "note": "Es gibt auch das Adjektiv hambriento (hungrig), im Alltag ist es aber viel seltener als Tengo hambre.",
     "gender": null,
     "plural": null
   },
@@ -1670,5 +1670,57 @@
       "tags": [],
       "reflexive": false
     }
+  },
+  {
+    "id": "v1408",
+    "de": ["hungrig"],
+    "es": "hambriento",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "essen",
+    "added": "2026-12-07",
+    "example": {
+      "es": "Después de la caminata llegamos muy hambrientos.",
+      "de": "Nach der Wanderung kamen wir sehr hungrig an."
+    },
+    "note": "Im Alltag sagt man fast immer Tengo hambre (Ich habe Hunger); hambriento ist viel seltener.",
+    "gender": null,
+    "plural": null
+  },
+  {
+    "id": "v1417",
+    "de": ["sich betrinken"],
+    "es": "emborracharse",
+    "pos": "verb",
+    "level": "B1",
+    "topic": "essen",
+    "added": "2026-12-07",
+    "example": {
+      "es": "En la boda, mi primo se emborrachó con tequila.",
+      "de": "Auf der Hochzeit hat sich mein Cousin mit Tequila betrunken."
+    },
+    "note": "Betrunken: borracho. Ohne -se: emborrachar = betrunken machen.",
+    "gender": null,
+    "plural": null,
+    "verb": {
+      "tags": [],
+      "reflexive": true
+    }
+  },
+  {
+    "id": "v1427",
+    "de": ["betrunken"],
+    "es": "borracho",
+    "pos": "adj",
+    "level": "B1",
+    "topic": "essen",
+    "added": "2026-12-07",
+    "example": {
+      "es": "No manejes, estás borracho.",
+      "de": "Fahr nicht, du bist betrunken."
+    },
+    "note": "Mit estar: está borracho = er ist betrunken; mit ser oder als Nomen: Trinker (el borracho). Umgangssprachlich in Guatemala: bolo, in Mexiko: pedo (derb). Sich betrinken: emborracharse.",
+    "gender": null,
+    "plural": null
   }
 ]
