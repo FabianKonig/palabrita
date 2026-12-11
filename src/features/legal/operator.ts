@@ -6,5 +6,5 @@ export const OPERATOR = {
   email: "info.fabiankonig+palabrita@mailbox.org",
   appUrl: "https://palabrita.fabiankonig.de/",
   /** Stand der Texte (Datenschutzerklärung und Impressum). */
-  updated: "20. November 2026",
+  updated: "11. Dezember 2026",
 } as const;

@@ -45,9 +45,13 @@ export function Imprint() {
       </p>
       <h2>Urheberrecht und Quellen</h2>
       <p>
-        Die von mir erstellten Inhalte und Werke unterliegen dem deutschen
-        Urheberrecht. Der Quellcode ist nicht zur Vervielfältigung oder
-        Weiterverbreitung freigegeben. Die Vokabeln beruhen auf Inhalten aus der{" "}
+        © 2026 {OPERATOR.name}. Alle Rechte vorbehalten. Die von mir erstellten
+        Inhalte und Werke unterliegen dem deutschen Urheberrecht. Der Quellcode
+        und die übrigen Inhalte der App sind nicht zur Nutzung außerhalb der
+        App, Vervielfältigung, Bearbeitung oder Weiterverbreitung freigegeben.
+        Das gilt auch für die Verwendung zum Training von KI-Modellen und für
+        das automatisierte Auslesen (Nutzungsvorbehalt nach § 44b Abs. 3 UrhG).
+        Die Vokabeln beruhen auf Inhalten aus der{" "}
         <a href="https://de.wiktionary.org" target="_blank" rel="noreferrer">
           deutschen
         </a>{" "}

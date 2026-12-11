@@ -1,0 +1,48 @@
+Copyright (c) 2026 Fabian König. Alle Rechte vorbehalten.
+Copyright (c) 2026 Fabian König. All rights reserved.
+
+Dieses Repository und alle darin enthaltenen Werke (Quellcode, Texte, Grafiken,
+Icons, Gestaltung, Dokumentation, Erklärvideo und sonstige Dateien) sind
+urheberrechtlich geschützt. Dies gilt nicht für die in "Ausnahmen" genannten
+Inhalte. Es wird keine Lizenz und kein Nutzungsrecht eingeräumt.
+
+Ohne vorherige ausdrückliche schriftliche Erlaubnis von Fabian König ist es
+untersagt, diese Werke ganz oder teilweise
+
+- zu nutzen, auszuführen, zu kopieren oder zu vervielfältigen,
+- zu verändern, zu bearbeiten, zu übersetzen oder davon abgeleitete Werke zu
+  erstellen,
+- zu verbreiten, öffentlich zugänglich zu machen, zu veröffentlichen, zu
+  hosten, zu vermieten oder zu verkaufen,
+- in eigene oder fremde Projekte, Produkte oder Dienste zu übernehmen,
+- zum Training, Fine-Tuning, zur Evaluierung oder zur Verbesserung von
+  KI-Modellen, maschinellen Lernverfahren oder ähnlichen Systemen zu
+  verwenden, auch nicht durch automatisiertes Auslesen (Scraping, Text- und
+  Data-Mining). Ein Nutzungsvorbehalt nach § 44b Abs. 3 UrhG ist hiermit
+  ausdrücklich erklärt.
+
+Ausnahmen:
+
+1. Das Ansehen und Forken dieses Repositorys innerhalb von GitHub ist im Rahmen
+   der GitHub-Nutzungsbedingungen zulässig.
+2. Die Vokabeldateien in public/vocab/ beruhen auf Inhalten von Wiktionary und
+   stehen unter der Lizenz CC BY-SA 4.0
+   (https://creativecommons.org/licenses/by-sa/4.0/deed.de). Für sie gilt
+   diese Datei nicht; maßgeblich ist public/vocab/NOTICE.md.
+3. Die Musik im Erklärvideo steht unter CC BY 4.0 (Urheber: LolaMoore);
+   maßgeblich ist public/video/NOTICE.md.
+4. Abhängigkeiten (npm-Pakete) unterliegen ihren eigenen Lizenzen.
+
+Die App selbst darf von Endnutzern wie vorgesehen über ihre Internetadresse
+aufgerufen und im Browser verwendet werden.
+
+Genehmigungen erteilt nur der Rechteinhaber: Fabian König (Kontakt siehe
+Impressum der App).
+
+Software und Inhalte werden ohne jede Gewährleistung bereitgestellt.
+
+English summary: All rights reserved. No license or permission to use, copy,
+modify, distribute, host, sell, or use this work to train or improve AI models
+is granted without prior written permission from the copyright holder, except
+for the exceptions listed above (GitHub terms of service, CC BY-SA vocabulary
+files, CC BY music, third-party dependencies).
